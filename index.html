@@ -3,294 +3,955 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101513">
-<title>Моя копилка</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Моя копилка — Personal Finance</title>
 
 <style>
 :root {
     color-scheme: dark;
-    --bg: #101513;
-    --card: #1a221e;
-    --line: #344139;
+    --bg: #0e1411;
+    --surface: #17211b;
+    --surface2: #202d25;
+    --line: #304137;
     --green: #a4f3bd;
-    --muted: #a8b8ae;
-    --red: #ff9999;
+    --green2: #4fc47b;
+    --text: #f0f7f2;
+    --muted: #9cafa2;
+    --red: #ff9696;
+    --gold: #f0ce84;
+    --purple: #c5b0ff;
+    --hero: linear-gradient(135deg, #254a34, #15271c);
+    --shadow: 0 12px 40px #00000018;
+}
+
+body.light {
+    color-scheme: light;
+    --bg: #eef4ef;
+    --surface: #ffffff;
+    --surface2: #e4eee6;
+    --line: #d3e2d7;
+    --green: #237b43;
+    --green2: #389b58;
+    --text: #192b20;
+    --muted: #65796b;
+    --red: #c03939;
+    --gold: #a37925;
+    --purple: #7556b5;
+    --hero: linear-gradient(135deg, #d6efdd, #f3fbf5);
+    --shadow: 0 12px 40px #183e2010;
 }
 
 * {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
     background: var(--bg);
-    color: white;
-    font: 15px/1.5 system-ui, sans-serif;
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100dvh;
 }
 
-main {
-    max-width: 660px;
-    margin: auto;
-    padding: 24px 16px 40px;
-}
-
-h1 {
-    font-size: 25px;
-    margin: 0;
-}
-
-h2 {
-    font-size: 18px;
-    margin: 0 0 14px;
-}
-
-p {
-    margin: 0 0 8px;
-}
-
-.card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 20px;
-    margin-bottom: 14px;
-}
-
-.hero {
-    background: linear-gradient(135deg, #254a34, #192a20);
-    border-color: #3b6047;
-}
-
-.balance {
-    font-size: clamp(32px, 8vw, 48px);
-    font-weight: 750;
-    color: var(--green);
-    overflow-wrap: anywhere;
-    margin: 10px 0;
-}
-
-.muted, label, footer {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.green { color: var(--green); }
-.red { color: var(--red); }
-
-.row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.stat {
-    font-size: 22px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-nav {
-    display: flex;
-    gap: 8px;
-    margin: 20px 0;
-}
-
-nav button {
-    flex: 1;
-}
-
-button, input, select {
+button, input, select, textarea {
     font: inherit;
-    border-radius: 12px;
-    padding: 12px;
 }
 
 button {
     border: 0;
-    background: #2b3830;
-    color: white;
-    font-weight: 650;
     cursor: pointer;
+    color: var(--text);
+    background: var(--surface2);
+    border-radius: 13px;
     min-height: 44px;
-}
-
-button.active, button.primary {
-    background: var(--green);
-    color: #14251a;
-}
-
-button:disabled {
-    opacity: .45;
-    cursor: default;
+    padding: 12px 16px;
+    font-weight: 650;
+    transition: transform .18s, background .18s, opacity .18s;
 }
 
 button:active {
-    transform: scale(.98);
+    transform: scale(.97);
 }
 
-input, select {
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--green2);
+    outline-offset: 3px;
+}
+
+input, select, textarea {
     width: 100%;
+    padding: 13px;
+    margin: 6px 0 14px;
+    border-radius: 12px;
     border: 1px solid var(--line);
-    background: #111915;
-    color: white;
-    margin: 5px 0 12px;
+    background: var(--bg);
+    color: var(--text);
     min-width: 0;
+    font-size: 16px;
 }
 
-label { display: block; }
-
-.full { width: 100%; }
-
-.quick {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
+textarea {
+    resize: vertical;
+    min-height: 100px;
 }
 
-.quick button { flex: 1; }
-
-.track {
-    height: 11px;
-    background: #35463a;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 12px 0;
-}
-
-.fill {
-    height: 100%;
-    background: var(--green);
-    border-radius: 20px;
-    transition: width .3s;
-}
-
-.tx {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 10px;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    overflow-wrap: anywhere;
-}
-
-.tx:last-child {
-    border: 0;
-}
-
-.tx button {
-    background: transparent;
+label {
     color: var(--muted);
-    padding: 5px 10px;
-}
-
-.center { text-align: center; }
-
-.lock { font-size: 42px; }
-
-.status {
-    color: var(--green);
+    display: block;
     font-size: 13px;
-    margin-top: 8px;
 }
 
-summary {
-    cursor: pointer;
-    font-weight: 650;
+h1, h2, h3, p {
+    margin-top: 0;
 }
 
-details[open] summary {
+h1 {
+    font-size: 25px;
+    margin-bottom: 0;
+}
+
+h2 {
+    font-size: 19px;
     margin-bottom: 15px;
 }
 
-footer {
-    text-align: center;
-    margin-top: 20px;
+h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 10px;
 }
 
 [hidden] {
     display: none !important;
 }
 
+.app {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px 24px 40px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo {
+    width: 49px;
+    height: 49px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: var(--bg);
+    font-size: 27px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.navigation {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 10px;
+}
+
+.nav-btn {
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: var(--muted);
+    min-height: 53px;
+}
+
+.nav-btn.active {
+    background: var(--surface2);
+    color: var(--green);
+}
+
+.nav-icon {
+    font-size: 21px;
+    width: 26px;
+    text-align: center;
+}
+
+.page {
+    animation: appear .24s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: .4;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    padding: 22px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+}
+
+.hero {
+    background: var(--hero);
+    border-color: var(--green2);
+}
+
+.balance {
+    color: var(--green);
+    font-size: clamp(32px, 7vw, 51px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.green { color: var(--green); }
+.red { color: var(--red); }
+.gold { color: var(--gold); }
+.purple { color: var(--purple); }
+
+.small {
+    font-size: 12px;
+}
+
+.center {
+    text-align: center;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.grid .card, .grid3 .card {
+    min-width: 0;
+}
+
+.stat {
+    font-size: clamp(19px, 4vw, 28px);
+    font-weight: 750;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.primary {
+    background: var(--green);
+    color: #14251a;
+}
+
+body.light .primary {
+    background: var(--green);
+    color: white;
+}
+
+.danger {
+    color: var(--red);
+}
+
+.full {
+    width: 100%;
+}
+
 .space {
     margin-top: 12px;
 }
 
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 2px;
+.progress {
+    height: 10px;
+    background: var(--surface2);
+    overflow: hidden;
+    border-radius: 30px;
+    margin: 15px 0;
 }
 
-@media(max-width: 380px) {
-    .card { padding: 15px; }
-    .stat { font-size: 18px; }
-    nav button { padding: 10px 5px; }
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green2), var(--green));
+    border-radius: 30px;
+    width: 0;
+    transition: width .4s ease;
+}
+
+.quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.quick button {
+    flex: 1;
+    color: var(--green);
+}
+
+.divider {
+    height: 1px;
+    background: var(--line);
+    margin: 17px 0;
+}
+
+.pill {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 5px 10px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.transaction {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.transaction:last-child {
+    border: 0;
+}
+
+.tx-icon {
+    background: var(--surface2);
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+}
+
+.tx-tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.tx-tools button {
+    font-size: 12px;
+    padding: 4px 8px;
+    min-height: 28px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+}
+
+.chart {
+    min-height: 180px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 9px;
+    padding-top: 15px;
+}
+
+.chart-column {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.bars {
+    height: 135px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+}
+
+.bar {
+    width: 35%;
+    max-width: 27px;
+    border-radius: 6px 6px 2px 2px;
+    min-height: 2px;
+    background: var(--green2);
+    transition: height .3s;
+}
+
+.bar.out {
+    background: var(--red);
+    opacity: .75;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.calendar-label {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 6px 0;
+}
+
+.calendar-day {
+    min-height: 49px;
+    padding: 5px 2px;
+    background: var(--surface2);
+    border: 1px solid transparent;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+.calendar-day.has-income {
+    color: var(--green);
+}
+
+.calendar-day.today {
+    border-color: var(--green2);
+}
+
+.calendar-dots {
+    display: flex;
+    gap: 3px;
+    height: 5px;
+}
+
+.calendar-dots i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.achievement {
+    padding: 17px 8px;
+    text-align: center;
+    background: var(--surface2);
+    border: 1px solid transparent;
+    border-radius: 17px;
+}
+
+.achievement.locked {
+    opacity: .48;
+}
+
+.achievement.unlocked {
+    border-color: var(--green2);
+}
+
+.achievement-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.level-row {
+    padding: 13px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.level-row:last-child {
+    border: 0;
+}
+
+.level-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    background: var(--surface2);
+    flex-shrink: 0;
+}
+
+.level-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.bingo {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin: 16px 0;
+}
+
+.bingo-cell {
+    aspect-ratio: 1;
+    min-height: 0;
+    padding: 3px;
+    font-size: clamp(12px, 3vw, 16px);
+    border-radius: 12px;
+}
+
+.bingo-cell.done {
+    background: var(--green2);
+    color: #102719;
+}
+
+.capsule-hero {
+    padding: 36px 16px;
+    text-align: center;
+    background: var(--hero);
+    position: relative;
+    overflow: hidden;
+}
+
+.capsule-lock {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    background: var(--surface2);
+    border-radius: 28px;
+    font-size: 45px;
+}
+
+.secret {
+    font-size: clamp(29px, 8vw, 48px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--green);
+    margin: 20px 0;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin: 18px 0;
+}
+
+.time-box {
+    text-align: center;
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    padding: 13px 4px;
+}
+
+.time-number {
+    font-size: clamp(20px, 5vw, 30px);
+    font-weight: 800;
+    color: var(--green);
+}
+
+.note-card {
+    border-radius: 14px;
+    background: var(--surface2);
+    padding: 15px;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.note-body {
+    white-space: pre-wrap;
+    margin: 12px 0;
+}
+
+.note-card:last-child {
+    margin-bottom: 0;
+}
+
+.distribution {
+    display: flex;
+    height: 17px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin: 16px 0;
+}
+
+.distribution > div {
+    height: 100%;
+    transition: width .3s;
+}
+
+.notice {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 14px;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: var(--text);
+    color: var(--bg);
+    padding: 13px 20px;
+    border-radius: 15px;
+    max-width: 90vw;
+    font-weight: 650;
+    font-size: 14px;
+    box-shadow: 0 8px 30px #0003;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+dialog {
+    width: min(440px, 92vw);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 23px;
+    padding: 24px;
+}
+
+dialog::backdrop {
+    background: #0009;
+    backdrop-filter: blur(5px);
+}
+
+@media (max-width: 800px) {
+    .app {
+        max-width: 640px;
+        padding: 18px 13px calc(105px + env(safe-area-inset-bottom));
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .navigation {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 2px;
+        padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+        border-radius: 19px 19px 0 0;
+        box-shadow: 0 -7px 35px #0002;
+    }
+
+    .nav-btn {
+        flex: 1;
+        min-width: 0;
+        min-height: 58px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        padding: 5px 1px;
+        font-size: 10px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .nav-icon {
+        font-size: 20px;
+    }
+
+    .header {
+        margin-bottom: 17px;
+    }
+
+    .card {
+        padding: 17px;
+        border-radius: 19px;
+    }
+
+    .toast {
+        bottom: calc(85px + env(safe-area-inset-bottom));
+    }
+
+    .grid3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .grid3 .card {
+        padding: 12px 9px;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .logo {
+        width: 43px;
+        height: 43px;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        padding: 14px;
+    }
+
+    .grid {
+        gap: 7px;
+    }
+
+    .achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-btn {
+        font-size: 9px;
+    }
+
+    .transaction {
+        gap: 7px;
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+    }
+
+    .tx-icon {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 </head>
 
 <body>
-<main>
 
-<header>
-    <p class="muted">Личные финансы</p>
-    <h1>Моя копилка</h1>
+<div class="app">
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">✦</div>
+
+        <div>
+            <p class="muted" id="headerDate">Personal Finance</p>
+            <h1>Моя копилка</h1>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <button id="privacyBtn" class="icon-btn"
+            title="Скрыть баланс" aria-label="Скрыть баланс">👁</button>
+
+        <button id="themeBtn" class="icon-btn"
+            title="Сменить тему" aria-label="Сменить тему">☀</button>
+    </div>
 </header>
 
-<!-- КНОПКИ ПЕРЕКЛЮЧЕНИЯ -->
+<div id="storageWarning" class="notice" hidden></div>
 
-<nav aria-label="Разделы">
-    <button id="tabMain" class="active"
-        type="button" aria-pressed="true">
-        💰 Копилка
+<div class="layout">
+
+<nav class="navigation" aria-label="Разделы приложения">
+
+    <button class="nav-btn active" data-page="home">
+        <span class="nav-icon">⌂</span>
+        <span>Главная</span>
     </button>
 
-    <button id="tabCapsule"
-        type="button" aria-pressed="false">
-        🔒 Капсула будущего
+    <button class="nav-btn" data-page="history">
+        <span class="nav-icon">▤</span>
+        <span>История</span>
     </button>
+
+    <button class="nav-btn" data-page="capsule">
+        <span class="nav-icon">🔒</span>
+        <span>Капсула</span>
+    </button>
+
+    <button class="nav-btn" data-page="progress">
+        <span class="nav-icon">🏆</span>
+        <span>Прогресс</span>
+    </button>
+
+    <button class="nav-btn" data-page="tools">
+        <span class="nav-icon">◈</span>
+        <span>Ещё</span>
+    </button>
+
+    <button class="nav-btn" data-page="settings">
+        <span class="nav-icon">⚙</span>
+        <span>Настройки</span>
+    </button>
+
 </nav>
 
-<!-- ОСНОВНАЯ КОПИЛКА -->
+<main>
 
-<section id="mainPage">
+<!-- ГЛАВНАЯ -->
+
+<section class="page" id="page-home">
 
     <div class="card hero">
-        <p class="muted">Общие накопления</p>
-        <div class="balance" id="balance"></div>
+        <div class="row">
+            <span class="muted">Общий баланс копилки</span>
+            <span class="pill">Накопления</span>
+        </div>
+
+        <div class="balance" id="balance">0 ₽</div>
 
         <div class="row">
-            <span class="muted" id="start"></span>
+            <span class="muted" id="initialDisplay"></span>
             <strong id="growth"></strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid">
+            <button class="primary" data-quick-type="in">
+                + Пополнить
+            </button>
+
+            <button data-quick-type="out">
+                − Снять
+            </button>
         </div>
     </div>
 
     <div class="grid">
+
         <div class="card">
-            <p class="muted">Пополнено за месяц</p>
-            <div class="stat green" id="monthlyIn"></div>
+            <span class="muted">Пополнено за месяц</span>
+            <div class="stat green" id="monthIncome"></div>
         </div>
 
         <div class="card">
-            <p class="muted">Снято за месяц</p>
-            <div class="stat red" id="monthlyOut"></div>
+            <span class="muted">Снято за месяц</span>
+            <div class="stat red" id="monthExpense"></div>
         </div>
+
     </div>
 
     <div class="card">
         <div class="row">
-            <h2>Моя цель</h2>
-            <strong id="percent" class="green"></strong>
+            <h2>Главная цель</h2>
+            <strong class="green" id="goalPercent"></strong>
         </div>
 
         <div class="row">
@@ -298,762 +959,3228 @@ select:focus-visible {
             <strong id="goalAmount"></strong>
         </div>
 
-        <div class="track">
-            <div class="fill" id="fill"></div>
+        <div class="progress">
+            <div class="progress-fill" id="goalBar"></div>
         </div>
 
-        <p class="muted" id="left"></p>
+        <p class="muted" id="goalRemaining"></p>
+
+        <button class="full" data-go="progress">
+            Все цели и достижения
+        </button>
     </div>
 
     <div class="card">
-        <h2>Новая операция</h2>
+        <h2>Твой финансовый уровень</h2>
 
-        <form id="txForm">
+        <div class="row">
+            <div>
+                <span class="muted" id="levelNumber"></span>
+                <div class="stat" id="levelName"></div>
+            </div>
 
-            <label for="type">Тип операции</label>
+            <span style="font-size:42px" id="levelEmoji">🌱</span>
+        </div>
 
-            <select id="type">
+        <div class="progress">
+            <div class="progress-fill" id="levelBar"></div>
+        </div>
+
+        <p class="muted" id="nextLevel"></p>
+    </div>
+
+    <div class="card" id="operationCard">
+        <h2 id="operationTitle">Новая операция</h2>
+
+        <form id="transactionForm">
+
+            <label for="txType">Тип операции</label>
+
+            <select id="txType">
                 <option value="in">Пополнение</option>
                 <option value="out">Снятие</option>
             </select>
 
-            <label for="amount">Сумма</label>
+            <label for="txAmount">Сумма</label>
 
-            <input id="amount" type="number"
-                min="1" max="1000000000"
-                step="1" inputmode="numeric"
-                required placeholder="Например, 5000">
+            <input id="txAmount" type="number"
+                min="1" max="1000000000" step="1"
+                inputmode="numeric" required
+                placeholder="Введите сумму">
 
             <div class="quick">
+                <button type="button" data-amount="100">100</button>
                 <button type="button" data-amount="500">500</button>
                 <button type="button" data-amount="1000">1 000</button>
                 <button type="button" data-amount="5000">5 000</button>
             </div>
 
-            <label for="date">Дата</label>
-            <input id="date" type="date" required>
+            <label for="txCategory">Категория</label>
 
-            <label for="note">Комментарий</label>
-            <input id="note" maxlength="100"
+            <select id="txCategory">
+                <option value="Другое">Другое</option>
+                <option value="Подработка">Подработка</option>
+                <option value="Карманные деньги">Карманные деньги</option>
+                <option value="Подарок">Подарок</option>
+                <option value="Возврат">Возврат денег</option>
+                <option value="Еда">Еда</option>
+                <option value="Транспорт">Транспорт</option>
+                <option value="Покупки">Покупки</option>
+                <option value="Развлечения">Развлечения</option>
+                <option value="Образование">Образование</option>
+                <option value="Здоровье">Здоровье</option>
+                <option value="Капсула">Перевод в капсулу</option>
+            </select>
+
+            <label for="txDate">Дата</label>
+            <input id="txDate" type="date" required>
+
+            <label for="txNote">Комментарий</label>
+            <input id="txNote" maxlength="150"
                 placeholder="Необязательно">
 
-            <button class="primary full" type="submit">
+            <button class="primary full" type="submit"
+                id="txSubmit">
                 Записать операцию
             </button>
 
-            <p class="status" id="status" role="status"></p>
+            <button id="cancelEdit" class="full space"
+                type="button" hidden>
+                Отменить редактирование
+            </button>
 
         </form>
     </div>
 
     <div class="card">
-        <h2>История операций</h2>
-        <div id="history"></div>
+        <h2>Последние операции</h2>
+        <div id="recentHistory"></div>
+
+        <button class="full space" data-go="history">
+            Вся история →
+        </button>
     </div>
 
-    <!-- НАСТРОЙКИ -->
-
-    <div class="card">
-        <details>
-            <summary>Настройки и резервная копия</summary>
-
-            <form id="settings">
-
-                <label for="initial">Начальный баланс</label>
-                <input id="initial" type="number"
-                    min="0" max="1000000000" step="1" required>
-
-                <label for="goalInput">Название цели</label>
-                <input id="goalInput" maxlength="60" required>
-
-                <label for="goalValue">Сумма цели</label>
-                <input id="goalValue" type="number"
-                    min="1" max="1000000000" step="1" required>
-
-                <label for="currency">Валюта</label>
-
-                <select id="currency">
-                    <option value="RUB">Рубли (₽)</option>
-                    <option value="EUR">Евро (€)</option>
-                    <option value="USD">Доллары ($)</option>
-                    <option value="KZT">Тенге (₸)</option>
-                    <option value="UAH">Гривны (₴)</option>
-                    <option value="NONE">Без обозначения</option>
-                </select>
-
-                <button class="primary full" type="submit">
-                    Сохранить настройки
-                </button>
-
-            </form>
-
-            <div class="grid space">
-                <button id="export" type="button">
-                    Скачать копию
-                </button>
-
-                <button id="importBtn" type="button">
-                    Восстановить
-                </button>
-            </div>
-
-            <input id="import" type="file"
-                accept=".json,application/json" hidden>
-
-            <p class="status" id="settingsStatus" role="status"></p>
-
-            <p class="muted">
-                Копия включает оба раздела.
-                Данные хранятся в браузере.
-            </p>
-
-        </details>
+    <div class="card center">
+        <span style="font-size:34px">💬</span>
+        <p id="quote" style="margin:12px 0"></p>
+        <span class="muted">Мысль дня</span>
     </div>
 
 </section>
 
-<!-- КАПСУЛА БУДУЩЕГО -->
+<!-- ИСТОРИЯ И СТАТИСТИКА -->
 
-<section id="capsulePage" hidden>
+<section class="page" id="page-history" hidden>
 
-    <div class="card hero center">
+    <div class="card">
+        <h2>Финансовая статистика</h2>
 
-        <div class="lock">🔒</div>
+        <label for="reportMonth">Период</label>
+        <input id="reportMonth" type="month">
+
+        <div class="grid">
+            <div>
+                <p class="muted">Пополнения</p>
+                <div class="stat green" id="reportIncome"></div>
+            </div>
+
+            <div>
+                <p class="muted">Снятия</p>
+                <div class="stat red" id="reportExpense"></div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+            <span>Изменение баланса</span>
+            <strong id="reportNet"></strong>
+        </div>
+
+        <div class="row space">
+            <span>Количество операций</span>
+            <strong id="reportCount"></strong>
+        </div>
+
+        <div class="row space">
+            <span>Среднее пополнение</span>
+            <strong id="averageIncome"></strong>
+        </div>
+
+        <div class="row space">
+            <span>Крупнейшее пополнение</span>
+            <strong id="largestIncome"></strong>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Последние 6 месяцев</h2>
+
+        <div class="chart" id="monthlyChart"></div>
+
+        <div class="legend">
+            <span>
+                <i class="dot" style="background:var(--green2)"></i>
+                Пополнения
+            </span>
+
+            <span>
+                <i class="dot" style="background:var(--red)"></i>
+                Снятия
+            </span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Расходы по категориям</h2>
+        <div id="categoryReport"></div>
+    </div>
+
+    <div class="card">
+
+        <div class="row">
+            <button id="calendarPrev" class="icon-btn"
+                aria-label="Предыдущий месяц">‹</button>
+
+            <strong id="calendarTitle"></strong>
+
+            <button id="calendarNext" class="icon-btn"
+                aria-label="Следующий месяц">›</button>
+        </div>
+
+        <div class="calendar space" id="calendar"></div>
+
+        <div class="legend">
+            <span><i class="dot" style="background:var(--green2)"></i>Пополнение</span>
+            <span><i class="dot" style="background:var(--red)"></i>Снятие</span>
+        </div>
+
+        <p class="muted space">
+            Нажми на день, чтобы посмотреть его операции.
+        </p>
+
+    </div>
+
+    <div class="card" id="historyCard">
+        <div class="row">
+            <h2>История операций</h2>
+            <span class="pill" id="historyCount">0</span>
+        </div>
+
+        <input id="search" placeholder="🔎 Поиск операций">
+
+        <div class="grid">
+            <select id="filterType" aria-label="Тип операций">
+                <option value="all">Все операции</option>
+                <option value="in">Пополнения</option>
+                <option value="out">Снятия</option>
+            </select>
+
+            <select id="sortOrder" aria-label="Сортировка">
+                <option value="new">Сначала новые</option>
+                <option value="old">Сначала старые</option>
+                <option value="large">По сумме</option>
+            </select>
+        </div>
+
+        <label for="filterDate">Фильтр по дате</label>
+        <input id="filterDate" type="date">
+
+        <button id="clearFilters" class="full">
+            Сбросить фильтры
+        </button>
+
+        <div class="space" id="historyList"></div>
+
+        <button id="exportCSV" class="full space">
+            Скачать историю CSV
+        </button>
+    </div>
+
+</section>
+
+<!-- СЕКРЕТНАЯ КАПСУЛА -->
+
+<section class="page" id="page-capsule" hidden>
+
+    <div class="card capsule-hero">
+
+        <div class="capsule-lock" id="capsuleIcon">🔒</div>
 
         <h2>Капсула будущего</h2>
 
-        <p class="muted">Подарок себе в будущем</p>
+        <p class="muted">
+            Подарок себе в будущем
+        </p>
 
-        <div class="balance" id="secret">? ? ? ?</div>
+        <div class="secret" id="capsuleSecret">? ? ? ?</div>
 
-        <p id="capsuleMessage" class="muted"></p>
+        <p id="capsuleMessage"></p>
+
+        <span class="pill" id="capsuleDateLabel">
+            Дата не установлена
+        </span>
+
+    </div>
+
+    <div class="card">
+
+        <h2 class="center">До открытия капсулы</h2>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <div class="time-number" id="cdDays">—</div>
+                <span class="muted">Дней</span>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="cdHours">—</div>
+                <span class="muted">Часов</span>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="cdMinutes">—</div>
+                <span class="muted">Минут</span>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="cdSeconds">—</div>
+                <span class="muted">Секунд</span>
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div id="capsuleTimeBar" class="progress-fill"></div>
+        </div>
+
+        <p class="muted center" id="capsuleTimePercent"></p>
 
     </div>
 
     <div class="grid">
 
-        <div class="card">
-            <p class="muted">До открытия</p>
-            <div class="stat green" id="days">—</div>
+        <div class="card center">
+            <p class="muted">Пополнений</p>
+            <div class="stat green" id="capsuleCount">0</div>
         </div>
 
-        <div class="card">
-            <p class="muted">Пополнений</p>
-            <div class="stat" id="count">0</div>
+        <div class="card center">
+            <p class="muted">Дней с создания</p>
+            <div class="stat" id="capsuleAge">0</div>
         </div>
 
     </div>
 
     <div class="card">
 
-        <h2>Пополнить капсулу</h2>
+        <h2>Секретное пополнение</h2>
 
         <p class="muted">
-            Положи свободные деньги в отдельную коробку.
-            Сумму записывать не нужно.
+            Положи свободные деньги в свою настоящую капсулу.
+            Записывать сумму не нужно.
         </p>
 
-        <button id="capsuleAdd" class="primary full"
-            type="button">
+        <button id="capsuleAdd" class="primary full">
             + Я положил деньги
         </button>
 
-        <button id="capsuleUndo" class="full space"
-            type="button">
-            Отменить отметку
+        <button id="capsuleUndo" class="full space">
+            Отменить последнюю отметку
         </button>
-
-        <p class="status" id="capsuleStatus" role="status"></p>
 
     </div>
 
     <div class="card">
 
-        <h2>Дата открытия</h2>
+        <h2>Письмо себе в будущее</h2>
+
+        <p class="muted">
+            Напиши то, что захочешь прочитать в день открытия.
+        </p>
+
+        <div id="letterEditor">
+
+            <textarea id="capsuleLetter" maxlength="10000"
+                placeholder="Привет, будущий я..."></textarea>
+
+            <button id="saveLetter" class="primary full">
+                Сохранить письмо
+            </button>
+
+        </div>
+
+        <div id="letterClosed" class="center" hidden>
+            <p style="font-size:36px">✉️</p>
+            <p>Письмо сохранено</p>
+
+            <button id="editLetter" class="full">
+                Открыть или изменить письмо
+            </button>
+        </div>
+
+        <p class="muted space">
+            Письмо хранится локально, без шифрования.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Настройки капсулы</h2>
 
         <form id="capsuleForm">
 
-            <label for="capsuleDate">Когда откроем?</label>
-
+            <label for="capsuleDate">Дата открытия</label>
             <input id="capsuleDate" type="date" required>
 
-            <button class="primary full" type="submit">
+            <button class="full primary" type="submit">
                 Сохранить дату
             </button>
 
         </form>
 
+        <button id="openCapsule" class="full space">
+            Отметить капсулу открытой
+        </button>
+
+        <button id="resetCapsule" class="full danger space">
+            Создать новую капсулу
+        </button>
+
+        <div class="notice">
+            Сумма капсулы никогда не записывается приложением.
+            Она не входит в основной баланс.
+            Если деньги понадобятся раньше, коробку можно открыть.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ПРОГРЕСС -->
+
+<section class="page" id="page-progress" hidden>
+
+    <div class="card hero">
+
+        <p class="muted">Твой текущий уровень</p>
+
+        <div class="balance" id="progressLevel"></div>
+
+        <p id="progressLevelText"></p>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressLevelBar"></div>
+        </div>
+
     </div>
 
     <div class="card">
-        <p class="muted">
-            Капсула не входит в баланс основной копилки.
-            В день открытия пересчитай реальные наличные.
-            При необходимости коробку можно открыть раньше.
+        <h2>Карта финансового пути</h2>
+        <div id="levelList"></div>
+    </div>
+
+    <div class="card">
+
+        <div class="row">
+            <h2>Коллекция достижений</h2>
+            <span class="pill" id="achievementCount"></span>
+        </div>
+
+        <div id="achievements" class="achievement-grid"></div>
+
+        <p class="muted space">
+            Достижения — просто отметки прогресса.
+            Тратить деньги на важные вещи нормально.
         </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Мои финансовые цели</h2>
+
+        <p class="muted">
+            Все цели сравниваются с общим балансом.
+            Это не отдельные денежные счета.
+        </p>
+
+        <div id="customGoals"></div>
+
+        <div class="divider"></div>
+
+        <form id="goalForm">
+
+            <label for="newGoalName">Название новой цели</label>
+            <input id="newGoalName" maxlength="70"
+                placeholder="Например, образование" required>
+
+            <label for="newGoalAmount">Необходимая сумма</label>
+            <input id="newGoalAmount" type="number"
+                min="1" max="1000000000" step="1" required>
+
+            <button class="primary full">
+                + Добавить цель
+            </button>
+
+        </form>
+    </div>
+
+    <div class="card">
+
+        <div class="row">
+            <h2>Денежное бинго</h2>
+            <span class="pill" id="bingoCount"></span>
+        </div>
+
+        <p class="muted">
+            Отмечай клетки, когда откладываешь соответствующие суммы.
+            Участвовать можно в любом темпе.
+        </p>
+
+        <div class="bingo" id="bingo"></div>
+
+        <p class="muted">Отмечено в игре</p>
+        <div class="stat green" id="bingoTotal"></div>
+
+        <div class="progress">
+            <div class="progress-fill" id="bingoBar"></div>
+        </div>
+
+        <p class="muted" id="bingoMessage"></p>
+
+        <button id="resetBingo" class="full">
+            Начать новое бинго
+        </button>
+
+        <div class="notice">
+            Бинго — чек-лист. Отметки не меняют баланс.
+            Реальные деньги записывай в основной копилке.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ИНСТРУМЕНТЫ -->
+
+<section class="page" id="page-tools" hidden>
+
+    <div class="card">
+
+        <h2>Калькулятор распределения денег</h2>
+
+        <label for="splitIncome">Сколько денег поступило?</label>
+
+        <input id="splitIncome" type="number"
+            min="0" max="1000000000" value="5000">
+
+        <label for="splitMain">Основная копилка, %</label>
+
+        <input id="splitMain" type="range"
+            min="0" max="100" value="80"
+            style="accent-color:var(--green2)">
+
+        <div class="row">
+            <span class="muted">Основная копилка</span>
+            <strong class="green" id="splitMainPct">80%</strong>
+        </div>
+
+        <label for="splitCapsule" class="space">
+            Капсула будущего, %
+        </label>
+
+        <input id="splitCapsule" type="range"
+            min="0" max="100" value="10"
+            style="accent-color:var(--purple)">
+
+        <div class="row">
+            <span class="muted">Капсула</span>
+            <strong class="purple" id="splitCapsulePct">10%</strong>
+        </div>
+
+        <div class="distribution">
+            <div id="splitBarMain" style="background:var(--green2)"></div>
+            <div id="splitBarCapsule" style="background:var(--purple)"></div>
+            <div id="splitBarFree" style="background:var(--gold)"></div>
+        </div>
+
+        <div class="row">
+            <span>Основные накопления</span>
+            <strong class="green" id="splitMainMoney"></strong>
+        </div>
+
+        <div class="row space">
+            <span>Капсула</span>
+            <strong class="purple" id="splitCapsuleMoney"></strong>
+        </div>
+
+        <div class="row space">
+            <span>Свободные деньги</span>
+            <strong class="gold" id="splitFreeMoney"></strong>
+        </div>
+
+        <p class="muted space">
+            Расчёт необязательный. Сначала учитывай необходимые расходы.
+            Результаты не записываются в капсулу.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Прогноз накоплений</h2>
+
+        <label for="forecastMonthly">
+            Сколько планируешь откладывать в месяц?
+        </label>
+
+        <input id="forecastMonthly" type="number"
+            min="0" max="1000000000" value="10000">
+
+        <label for="forecastMonths">Количество месяцев</label>
+
+        <input id="forecastMonths" type="range"
+            min="1" max="60" value="12"
+            style="accent-color:var(--green2)">
+
+        <div class="row">
+            <span class="muted">Период</span>
+            <strong id="forecastPeriod"></strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="muted">Возможный баланс</p>
+        <div class="balance" id="forecastResult"></div>
+
+        <p class="muted" id="forecastAdded"></p>
+
+        <div class="notice">
+            Прогноз условный, без процентов и непредвиденных расходов.
+            Секретная капсула не учитывается.
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Когда я достигну цели?</h2>
+
+        <label for="targetAmount">Желаемая сумма</label>
+        <input id="targetAmount" type="number"
+            min="1" max="1000000000" value="100000">
+
+        <label for="targetMonthly">Пополнение в месяц</label>
+        <input id="targetMonthly" type="number"
+            min="0" max="1000000000" value="10000">
+
+        <div class="notice" id="targetResult"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Снимки капитала</h2>
+
+        <p class="muted">
+            Сохраняй баланс время от времени, чтобы увидеть изменения.
+        </p>
+
+        <button id="snapshotAdd" class="primary full">
+            Сохранить текущий баланс
+        </button>
+
+        <div class="space" id="snapshotList"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Финансовый дневник</h2>
+
+        <form id="diaryForm">
+
+            <label for="diaryTitle">Заголовок</label>
+            <input id="diaryTitle" maxlength="80"
+                placeholder="Мои мысли и планы">
+
+            <label for="diaryText">Запись</label>
+
+            <textarea id="diaryText" maxlength="5000"
+                placeholder="Что получилось? Какие планы?"
+                required></textarea>
+
+            <button class="primary full">
+                Сохранить запись
+            </button>
+
+        </form>
+
+        <div class="space" id="diaryList"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Список желаний</h2>
+
+        <p class="muted">
+            Запиши покупку и вернись к решению позже.
+        </p>
+
+        <form id="wishForm">
+
+            <label for="wishName">Что хочется купить?</label>
+
+            <input id="wishName" maxlength="100"
+                placeholder="Название" required>
+
+            <label for="wishPrice">Примерная стоимость</label>
+
+            <input id="wishPrice" type="number"
+                min="0" max="1000000000" step="1" required>
+
+            <button class="primary full">
+                Добавить желание
+            </button>
+
+        </form>
+
+        <div class="space" id="wishList"></div>
+
+    </div>
+
+</section>
+
+<!-- НАСТРОЙКИ -->
+
+<section class="page" id="page-settings" hidden>
+
+    <div class="card">
+
+        <h2>Личные настройки</h2>
+
+        <form id="settingsForm">
+
+            <label for="profileName">Твоё имя или псевдоним</label>
+            <input id="profileName" maxlength="40"
+                placeholder="Необязательно">
+
+            <label for="initialInput">Начальный баланс</label>
+
+            <input id="initialInput" type="number"
+                min="0" max="1000000000" step="1" required>
+
+            <label for="mainGoalName">Название главной цели</label>
+            <input id="mainGoalName" maxlength="70" required>
+
+            <label for="mainGoalAmount">Сумма главной цели</label>
+
+            <input id="mainGoalAmount" type="number"
+                min="1" max="1000000000" step="1" required>
+
+            <label for="currency">Валюта</label>
+
+            <select id="currency">
+                <option value="RUB">Рубли — ₽</option>
+                <option value="EUR">Евро — €</option>
+                <option value="USD">Доллары — $</option>
+                <option value="KZT">Тенге — ₸</option>
+                <option value="UAH">Гривны — ₴</option>
+                <option value="BYN">Белорусские рубли</option>
+                <option value="NONE">Без обозначения валюты</option>
+            </select>
+
+            <label for="theme">Оформление</label>
+
+            <select id="theme">
+                <option value="dark">Тёмная тема</option>
+                <option value="light">Светлая тема</option>
+            </select>
+
+            <button class="primary full">
+                Сохранить настройки
+            </button>
+
+        </form>
+
+        <p class="muted space">
+            Смена валюты меняет обозначение, но не пересчитывает суммы.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Резервное копирование</h2>
+
+        <p class="muted">
+            Сохраняй копию, чтобы перенести данные на другое устройство
+            или восстановить их после очистки браузера.
+        </p>
+
+        <button id="exportBackup" class="primary full">
+            ↓ Скачать резервную копию
+        </button>
+
+        <button id="importBackup" class="full space">
+            ↑ Восстановить из копии
+        </button>
+
+        <input id="backupFile" type="file"
+            accept=".json,application/json" hidden>
+
+        <div class="divider"></div>
+
+        <p class="muted" id="lastBackup"></p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Конфиденциальность</h2>
+
+        <div class="row">
+            <span>Хранение данных</span>
+            <strong class="green">Локально</strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="muted">
+            Приложение не отправляет финансовые записи на сервер.
+            Данные хранятся в localStorage текущего браузера.
+        </p>
+
+        <p class="muted">
+            Скрытие баланса защищает только от случайного взгляда.
+            Это не пароль и не шифрование.
+        </p>
+
+        <p class="muted">
+            На телефоне и компьютере данные независимы.
+            Для переноса используй резервную копию.
+        </p>
+
+        <button id="togglePrivacy" class="full">
+            Скрыть / показать суммы
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Установка на телефон</h2>
+
+        <h3>iPhone</h3>
+
+        <p class="muted">
+            Открой сайт в Safari → Поделиться →
+            На экран «Домой».
+        </p>
+
+        <div class="divider"></div>
+
+        <h3>Android</h3>
+
+        <p class="muted">
+            Открой сайт в Chrome → меню ⋮ →
+            Добавить на главный экран.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Управление данными</h2>
+
+        <p class="muted">
+            Перед удалением данных рекомендуется скачать резервную копию.
+        </p>
+
+        <button id="resetAll" class="danger full">
+            Удалить все данные приложения
+        </button>
+
+    </div>
+
+    <div class="card center">
+
+        <div style="font-size:40px">✦</div>
+        <h2>Моя копилка</h2>
+
+        <p class="muted">Personal Finance · Version 3.0</p>
+
+        <p class="muted">
+            Твой темп. Твои цели. Твои накопления.
+        </p>
+
     </div>
 
 </section>
 
 <footer>
-    Твой темп. Твои цели. Твои накопления.
+    PRIVATE FINANCE • PERSONAL EDITION
 </footer>
 
 </main>
+</div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<dialog id="welcomeDialog">
+
+    <div class="center">
+        <div style="font-size:46px">👋</div>
+        <h2>Добро пожаловать!</h2>
+        <p class="muted">Настроим твою личную копилку.</p>
+    </div>
+
+    <form id="welcomeForm">
+
+        <label for="welcomeName">Имя или псевдоним</label>
+        <input id="welcomeName" maxlength="40"
+            placeholder="Необязательно">
+
+        <label for="welcomeBalance">Сколько уже накоплено?</label>
+
+        <input id="welcomeBalance" type="number"
+            min="0" max="1000000000" step="1" required>
+
+        <label for="welcomeGoal">Первая финансовая цель</label>
+
+        <input id="welcomeGoal" type="number"
+            min="1" max="1000000000" step="1"
+            value="50000" required>
+
+        <label for="welcomeDate">Дата открытия капсулы</label>
+        <input id="welcomeDate" type="date">
+
+        <button class="primary full">
+            Начать
+        </button>
+
+    </form>
+
+    <button id="skipWelcome" class="full space">
+        Настроить позже
+    </button>
+
+</dialog>
 
 <script>
-'use strict';
+"use strict";
+
+// ========================================
+// ОСНОВНЫЕ НАСТРОЙКИ
+// ========================================
 
 const $ = id => document.getElementById(id);
 
-const KEY = 'my-kopilka-v1';
+const KEY = "my-kopilka-v3";
 
-const currencies = [
-    'RUB', 'EUR', 'USD', 'KZT', 'UAH', 'NONE'
+const LEGACY_KEYS = [
+    "my-kopilka-v2",
+    "my-kopilka-v1",
+    "my_personal_kopilka"
 ];
 
-const emptyCapsule = () => ({
-    date: '',
-    count: 0
-});
+const CURRENCIES = [
+    "RUB", "EUR", "USD", "KZT",
+    "UAH", "BYN", "NONE"
+];
 
-const fresh = () => ({
-    initial: 0,
-    goal: 50000,
-    goalName: 'Первые 50 тысяч',
-    currency: 'RUB',
-    tx: [],
-    capsule: emptyCapsule()
-});
+const MAX = 1000000000;
 
-// Подсчёт баланса
+const BINGO_AMOUNTS = [
+    100, 500, 200, 1000, 300,
+    200, 1000, 500, 100, 200,
+    500, 300, 100, 1000, 500,
+    300, 200, 500, 100, 300,
+    1000, 100, 300, 200, 500
+];
 
-function total(s) {
-    return s.initial + s.tx.reduce((a, t) =>
-        a + (t.type === 'in' ? t.amount : -t.amount), 0);
+const LEVELS = [
+    { amount: 0, name: "Начало пути", icon: "🌱" },
+    { amount: 5000, name: "Первый шаг", icon: "🍀" },
+    { amount: 10000, name: "Новичок", icon: "⭐" },
+    { amount: 25000, name: "Накопитель", icon: "🥉" },
+    { amount: 40000, name: "Финансист", icon: "🥈" },
+    { amount: 50000, name: "Стратег", icon: "🥇" },
+    { amount: 75000, name: "Уверенный рост", icon: "🏅" },
+    { amount: 100000, name: "Первая сотня", icon: "🏆" },
+    { amount: 150000, name: "Эксперт", icon: "💎" },
+    { amount: 250000, name: "Финансовая опора", icon: "🛡️" },
+    { amount: 500000, name: "Полмиллиона", icon: "👑" },
+    { amount: 750000, name: "Большая цель", icon: "🌟" },
+    { amount: 1000000, name: "Миллион", icon: "🚀" },
+    { amount: 2500000, name: "Новый горизонт", icon: "🌍" },
+    { amount: 5000000, name: "Следующий этап", icon: "🏔️" }
+];
+
+const QUOTES = [
+    "Даже небольшое пополнение — это движение вперёд.",
+    "Важна не скорость, а привычка.",
+    "У денег должна быть цель, а у жизни — место для радости.",
+    "Хороший финансовый план учитывает реальные потребности.",
+    "Необязательно сравнивать свой путь с чужим.",
+    "Покупка нужной вещи не отменяет твоих успехов.",
+    "Накопления дают больше свободы выбора.",
+    "Твой финансовый путь начинается с простых решений.",
+    "Планы можно менять. Это нормально.",
+    "Деньги — инструмент, а не оценка твоей личности.",
+    "Регулярность полезнее идеальных результатов.",
+    "Позволяй себе отдыхать и наслаждаться жизнью."
+];
+
+let storageProblem = "";
+let toastTimer;
+let editId = null;
+let currentPage = "home";
+let letterEditing = false;
+
+// ========================================
+// ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+// ========================================
+
+function localDate(date = new Date()) {
+    return [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
+    ].join("-");
 }
 
-function goodDate(d) {
-    return typeof d === 'string' &&
-        /^\d{4}-\d{2}-\d{2}$/.test(d) &&
-        !isNaN(Date.parse(d)) &&
-        new Date(d).toISOString().slice(0, 10) === d;
+function today() {
+    return localDate();
 }
 
-// Проверка данных
-
-function valid(s) {
-    return s &&
-        Number.isSafeInteger(s.initial) &&
-        s.initial >= 0 &&
-        Number.isSafeInteger(s.goal) &&
-        s.goal > 0 &&
-        typeof s.goalName === 'string' &&
-        s.goalName.trim() &&
-        currencies.includes(s.currency) &&
-        Array.isArray(s.tx) &&
-        s.tx.every(t =>
-            t &&
-            typeof t.id === 'string' &&
-            ['in', 'out'].includes(t.type) &&
-            Number.isSafeInteger(t.amount) &&
-            t.amount > 0 &&
-            goodDate(t.date) &&
-            typeof t.note === 'string'
-        ) &&
-        Number.isSafeInteger(total(s)) &&
-        total(s) >= 0 &&
-        s.capsule &&
-        (!s.capsule.date || goodDate(s.capsule.date)) &&
-        Number.isSafeInteger(s.capsule.count) &&
-        s.capsule.count >= 0;
+function validDate(value) {
+    return typeof value === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+        Number.isFinite(Date.parse(value)) &&
+        new Date(value).toISOString().slice(0, 10) === value;
 }
 
-// Поддержка старой версии приложения
+function formatDate(value) {
+    if (!validDate(value)) return "—";
 
-function normalize(s, capsule = emptyCapsule()) {
-
-    if (s && Array.isArray(s.transactions)) {
-        s = {
-            initial: s.initial,
-            goal: s.goal,
-            goalName: s.goalName,
-            currency: s.currency || 'RUB',
-
-            tx: s.transactions.map(t => ({
-                id: t.id,
-                type: t.type === 'income' ? 'in' :
-                    t.type === 'expense' ? 'out' : t.type,
-                amount: t.amount,
-                date: t.date,
-                note: t.comment || ''
-            })),
-
-            capsule: s.capsule
-        };
-    }
-
-    return s ? {
-        ...s,
-        capsule: s.capsule ?? capsule
-    } : s;
+    return value.split("-").reverse().join(".");
 }
 
-// Загрузка сохранённых данных
-
-let state = fresh();
-let storageError = false;
-
-try {
-    const raw = localStorage.getItem(KEY) ||
-        localStorage.getItem('my_personal_kopilka');
-
-    const oldCapsule = JSON.parse(
-        localStorage.getItem('future-capsule-v1') || 'null'
+function daysBetween(a, b) {
+    return Math.round(
+        (Date.parse(b) - Date.parse(a)) / 86400000
     );
-
-    const loaded = normalize(
-        raw ? JSON.parse(raw) : fresh(),
-        oldCapsule || emptyCapsule()
-    );
-
-    if (!raw && oldCapsule) {
-        loaded.capsule = oldCapsule;
-    }
-
-    if (valid(loaded)) {
-        state = loaded;
-    } else {
-        throw Error('format');
-    }
-
-} catch (e) {
-    storageError = true;
 }
 
-// Автоматическое сохранение
+function id() {
+    return globalThis.crypto?.randomUUID?.() ||
+        Date.now() + "-" + Math.random().toString(36).slice(2);
+}
+
+function integer(value, min = 0, max = MAX) {
+    return Number.isSafeInteger(value) &&
+        value >= min && value <= max;
+}
+
+function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, n));
+}
+
+function numeric(value) {
+    return clamp(
+        Math.floor(Number(value) || 0),
+        0,
+        MAX
+    );
+}
+
+function string(value, limit = 100) {
+    return typeof value === "string"
+        ? value.slice(0, limit)
+        : "";
+}
+
+function copy(value) {
+    return JSON.parse(JSON.stringify(value));
+}
+
+function node(tag, content = "", className = "") {
+    const element = document.createElement(tag);
+
+    element.textContent = content;
+
+    if (className) {
+        element.className = className;
+    }
+
+    return element;
+}
+
+function button(label, action, className = "") {
+    const b = node("button", label, className);
+
+    b.type = "button";
+    b.addEventListener("click", action);
+
+    return b;
+}
+
+function text(elementId, value) {
+    $(elementId).textContent = value;
+}
+
+function progress(elementId, percent) {
+    $(elementId).style.width =
+        clamp(percent, 0, 100) + "%";
+}
+
+function toast(message) {
+    clearTimeout(toastTimer);
+
+    text("toast", message);
+    $("toast").hidden = false;
+
+    toastTimer = setTimeout(() => {
+        $("toast").hidden = true;
+    }, 3500);
+}
+
+function empty(container, message) {
+    container.replaceChildren(
+        node("p", message, "empty")
+    );
+}
+
+// ========================================
+// СТРУКТУРА ДАННЫХ
+// ========================================
+
+function freshCapsule() {
+    return {
+        date: "",
+        created: today(),
+        count: 0,
+        letter: "",
+        opened: false
+    };
+}
+
+function fresh() {
+    return {
+        version: 3,
+        initial: 0,
+        goal: 50000,
+        goalName: "Первая цель",
+        currency: "RUB",
+        profile: "",
+        theme: "dark",
+        privacy: false,
+        onboarding: false,
+        tx: [],
+        goals: [],
+        bingo: Array(25).fill(false),
+        diary: [],
+        wishes: [],
+        snapshots: [],
+        capsule: freshCapsule(),
+        lastBackup: ""
+    };
+}
+
+function total(value = state) {
+    return value.initial + value.tx.reduce((sum, t) => {
+        return sum + (t.type === "in" ? t.amount : -t.amount);
+    }, 0);
+}
+
+function validate(value) {
+    if (!value || typeof value !== "object") return false;
+
+    if (!integer(value.initial)) return false;
+    if (!integer(value.goal, 1)) return false;
+
+    if (
+        typeof value.goalName !== "string" ||
+        !value.goalName.trim() ||
+        !CURRENCIES.includes(value.currency)
+    ) return false;
+
+    if (
+        !Array.isArray(value.tx) ||
+        value.tx.length > 100000
+    ) return false;
+
+    if (!value.tx.every(t =>
+        t &&
+        typeof t.id === "string" &&
+        ["in", "out"].includes(t.type) &&
+        integer(t.amount, 1) &&
+        validDate(t.date) &&
+        typeof t.note === "string" &&
+        typeof t.category === "string"
+    )) return false;
+
+    if (
+        new Set(value.tx.map(t => t.id)).size !== value.tx.length ||
+        !Number.isSafeInteger(total(value)) ||
+        total(value) < 0
+    ) return false;
+
+    if (!Array.isArray(value.goals) ||
+        !value.goals.every(g =>
+            g &&
+            typeof g.id === "string" &&
+            typeof g.name === "string" &&
+            integer(g.amount, 1)
+        )
+    ) return false;
+
+    if (
+        !Array.isArray(value.bingo) ||
+        value.bingo.length !== 25 ||
+        !value.bingo.every(v => typeof v === "boolean")
+    ) return false;
+
+    if (!Array.isArray(value.diary) ||
+        !value.diary.every(d =>
+            d &&
+            typeof d.id === "string" &&
+            typeof d.title === "string" &&
+            typeof d.text === "string" &&
+            validDate(d.date)
+        )
+    ) return false;
+
+    if (!Array.isArray(value.wishes) ||
+        !value.wishes.every(w =>
+            w &&
+            typeof w.id === "string" &&
+            typeof w.name === "string" &&
+            integer(w.price) &&
+            validDate(w.date) &&
+            typeof w.done === "boolean"
+        )
+    ) return false;
+
+    if (!Array.isArray(value.snapshots) ||
+        !value.snapshots.every(s =>
+            s &&
+            typeof s.id === "string" &&
+            integer(s.balance, 0, Number.MAX_SAFE_INTEGER) &&
+            validDate(s.date)
+        )
+    ) return false;
+
+    const c = value.capsule;
+
+    if (
+        !c ||
+        (c.date !== "" && !validDate(c.date)) ||
+        !validDate(c.created) ||
+        !integer(c.count, 0, Number.MAX_SAFE_INTEGER) ||
+        typeof c.letter !== "string" ||
+        typeof c.opened !== "boolean"
+    ) return false;
+
+    return true;
+}
+
+// ========================================
+// ПЕРЕНОС ДАННЫХ СТАРЫХ ВЕРСИЙ
+// ========================================
+
+function normalize(raw) {
+    if (!raw || typeof raw !== "object") {
+        throw new Error("Неверный формат");
+    }
+
+    if (
+        !Array.isArray(raw.tx) &&
+        !Array.isArray(raw.transactions)
+    ) {
+        throw new Error("Не найдена история");
+    }
+
+    const result = {
+        ...fresh(),
+        ...raw
+    };
+
+    const oldTransactions = raw.tx || raw.transactions;
+
+    result.tx = oldTransactions.map(t => ({
+        id: typeof t.id === "string" ? t.id : id(),
+        type: t.type === "income" ? "in" :
+            t.type === "expense" ? "out" : t.type,
+        amount: t.amount,
+        date: t.date,
+        note: string(t.note ?? t.comment, 150),
+        category: string(t.category, 70) || "Другое"
+    }));
+
+    result.capsule = {
+        ...freshCapsule(),
+        ...(raw.capsule || {})
+    };
+
+    // Сумма капсулы специально не сохраняется.
+    result.capsule = {
+        date: result.capsule.date || "",
+        created: result.capsule.created,
+        count: result.capsule.count,
+        letter: string(result.capsule.letter, 10000),
+        opened: Boolean(result.capsule.opened)
+    };
+
+    result.version = 3;
+
+    result.profile = string(result.profile, 40);
+    result.theme = result.theme === "light" ? "light" : "dark";
+    result.privacy = Boolean(result.privacy);
+    result.onboarding = raw.onboarding !== false;
+
+    return result;
+}
+
+function load() {
+    try {
+        const saved = localStorage.getItem(KEY);
+
+        if (saved) {
+            const parsed = normalize(JSON.parse(saved));
+
+            if (!validate(parsed)) {
+                throw new Error("Повреждённые данные");
+            }
+
+            return parsed;
+        }
+
+        for (const key of LEGACY_KEYS) {
+            const old = localStorage.getItem(key);
+
+            if (!old) continue;
+
+            const parsed = normalize(JSON.parse(old));
+
+            const oldCapsule = localStorage.getItem(
+                "future-capsule-v1"
+            );
+
+            if (oldCapsule &&
+                !parsed.capsule.date &&
+                !parsed.capsule.count) {
+
+                const c = JSON.parse(oldCapsule);
+
+                parsed.capsule.date = c.date || "";
+                parsed.capsule.count = c.count || 0;
+            }
+
+            if (validate(parsed)) {
+                parsed.onboarding = true;
+                return parsed;
+            }
+        }
+
+        return fresh();
+
+    } catch (error) {
+        storageProblem =
+            "Не удалось прочитать сохранённые данные. " +
+            "Попробуй восстановить резервную копию.";
+
+        return fresh();
+    }
+}
+
+let state = load();
 
 function save() {
     try {
         localStorage.setItem(KEY, JSON.stringify(state));
-        storageError = false;
-        return true;
-    } catch (e) {
-        storageError = true;
-        return false;
+        storageProblem = "";
+    } catch (error) {
+        storageProblem =
+            "Браузер не смог сохранить изменения. " +
+            "Скачай резервную копию перед закрытием сайта.";
+    }
+
+    showStorageWarning();
+
+    return !storageProblem;
+}
+
+function commit(message, rerender = true) {
+    save();
+
+    if (rerender) renderAll();
+
+    if (message) {
+        toast(storageProblem
+            ? "Изменения не сохранены в браузере"
+            : message);
     }
 }
 
-function message(id, text) {
-    $(id).textContent = text + (
-        storageError
-        ? ' Данные не сохранены. Скачай резервную копию.'
-        : ''
-    );
+function showStorageWarning() {
+    $("storageWarning").hidden = !storageProblem;
+
+    text("storageWarning", storageProblem);
 }
 
-function today() {
-    const d = new Date();
+// ========================================
+// ДЕНЬГИ
+// ========================================
 
-    return `${d.getFullYear()}-${String(
-        d.getMonth() + 1
-    ).padStart(2, '0')}-${String(
-        d.getDate()
-    ).padStart(2, '0')}`;
-}
-
-function money(n) {
-    return state.currency === 'NONE'
-        ? n.toLocaleString('ru-RU')
-        : new Intl.NumberFormat('ru-RU', {
-            style: 'currency',
-            currency: state.currency,
-            maximumFractionDigits: 0
-        }).format(n);
-}
-
-function el(tag, text, cls) {
-    const node = document.createElement(tag);
-    node.textContent = text;
-    if (cls) node.className = cls;
-    return node;
-}
-
-// Переключение между разделами
-
-function page(capsule) {
-
-    $('mainPage').hidden = capsule;
-    $('capsulePage').hidden = !capsule;
-
-    for (const [id, on] of [
-        ['tabMain', !capsule],
-        ['tabCapsule', capsule]
-    ]) {
-        $(id).classList.toggle('active', on);
-        $(id).setAttribute('aria-pressed', String(on));
+function money(value, ignorePrivacy = false) {
+    if (state.privacy && !ignorePrivacy) {
+        return "••••";
     }
 
-    renderCapsule();
-    window.scrollTo(0, 0);
+    if (state.currency === "NONE") {
+        return Number(value).toLocaleString("ru-RU");
+    }
+
+    return new Intl.NumberFormat("ru-RU", {
+        style: "currency",
+        currency: state.currency,
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    }).format(value);
 }
 
-$('tabMain').onclick = () => page(false);
-$('tabCapsule').onclick = () => page(true);
-
-// Обновление основной копилки
-
-function render() {
-
-    const b = total(state);
-    const growth = b - state.initial;
-    const p = Math.min(100, b / state.goal * 100);
-
-    $('balance').textContent = money(b);
-    $('start').textContent = 'Старт: ' + money(state.initial);
-
-    $('growth').textContent =
-        (growth >= 0 ? '+' : '−') +
-        money(Math.abs(growth));
-
-    $('growth').className = growth >= 0 ? 'green' : 'red';
-
-    $('goalName').textContent = state.goalName;
-    $('goalAmount').textContent = money(state.goal);
-    $('percent').textContent = Math.round(p) + '%';
-    $('fill').style.width = p + '%';
-
-    $('left').textContent = b >= state.goal
-        ? 'Цель достигнута!'
-        : 'Осталось ' + money(state.goal - b);
-
-    // Статистика месяца
-
-    const month = today().slice(0, 7);
-
-    for (const [type, id] of [
-        ['in', 'monthlyIn'],
-        ['out', 'monthlyOut']
-    ]) {
-        $(id).textContent = money(
-            state.tx.filter(t =>
-                t.type === type && t.date.startsWith(month)
-            ).reduce((a, t) => a + t.amount, 0)
-        );
-    }
-
-    $('initial').value = state.initial;
-    $('goalInput').value = state.goalName;
-    $('goalValue').value = state.goal;
-    $('currency').value = state.currency;
-
-    // История операций
-
-    const list = $('history');
-    list.replaceChildren();
-
-    if (!state.tx.length) {
-        list.append(el('p', 'Пока нет операций', 'muted'));
-    }
-
-    [...state.tx].reverse()
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .forEach(t => {
-
-            const row = el('div', '', 'tx');
-            const desc = el('div', '');
-
-            const name = el('strong',
-                t.note || (
-                    t.type === 'in' ? 'Пополнение' : 'Снятие'
-                )
-            );
-
-            const date = el(
-                'div',
-                t.date.split('-').reverse().join('.'),
-                'muted'
-            );
-
-            desc.append(name, date);
-
-            const amt = el(
-                'strong',
-                (t.type === 'in' ? '+' : '−') + money(t.amount),
-                t.type === 'in' ? 'green' : 'red'
-            );
-
-            const del = el('button', '×');
-
-            del.type = 'button';
-            del.setAttribute('aria-label', 'Удалить операцию');
-
-            del.onclick = () => {
-
-                if (!confirm('Удалить запись?')) return;
-
-                const next = {
-                    ...state,
-                    tx: state.tx.filter(x => x.id !== t.id)
-                };
-
-                if (total(next) < 0) {
-                    return alert(
-                        'Баланс не может быть отрицательным.'
-                    );
-                }
-
-                state = next;
-                save();
-                render();
-
-                message('status', 'Запись удалена.');
-            };
-
-            row.append(desc, amt, del);
-            list.append(row);
-        });
-
-    $('capsuleDate').value = state.capsule.date;
-
-    renderCapsule();
+function signedMoney(value) {
+    return (value >= 0 ? "+" : "−") + money(Math.abs(value));
 }
 
-// Добавление операций
+function monthTransactions(month) {
+    return state.tx.filter(t => t.date.startsWith(month));
+}
 
-$('date').value = today();
-$('date').max = today();
+function sumType(transactions, type) {
+    return transactions
+        .filter(t => t.type === type)
+        .reduce((sum, t) => sum + t.amount, 0);
+}
 
-document.querySelectorAll('[data-amount]').forEach(b => {
-    b.onclick = () => $('amount').value = b.dataset.amount;
-});
+function sortedTransactions(list = state.tx) {
+    return [...list].reverse().sort((a, b) => {
+        return b.date.localeCompare(a.date);
+    });
+}
 
-$('txForm').onsubmit = e => {
+// ========================================
+// НАВИГАЦИЯ
+// ========================================
 
-    e.preventDefault();
+function go(page) {
+    if (!$("page-" + page)) return;
 
-    const amount = Number($('amount').value);
-    const type = $('type').value;
-    const date = $('date').value;
+    currentPage = page;
 
-    if (
-        !Number.isSafeInteger(amount) ||
-        amount < 1 ||
-        amount > 1e9 ||
-        !goodDate(date) ||
-        date > today()
-    ) {
-        return alert('Проверь сумму и дату.');
-    }
-
-    if (type === 'out' && amount > total(state)) {
-        return alert('Недостаточно денег.');
-    }
-
-    state.tx.push({
-
-        id: globalThis.crypto?.randomUUID?.() ||
-            Date.now() + '-' + Math.random(),
-
-        type,
-        amount,
-        date,
-        note: $('note').value.trim()
+    document.querySelectorAll(".page").forEach(section => {
+        section.hidden = section.id !== "page-" + page;
     });
 
-    save();
-    render();
+    document.querySelectorAll(".nav-btn").forEach(b => {
+        const active = b.dataset.page === page;
 
-    $('amount').value = '';
-    $('note').value = '';
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-current", active ? "page" : "false");
+    });
 
-    message('status', 'Операция записана.');
+    if (page === "history") renderHistoryPage();
+    if (page === "capsule") renderCapsule();
+    if (page === "progress") renderProgress();
+    if (page === "tools") renderTools();
+    if (page === "settings") renderSettings();
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+document.querySelectorAll("[data-page]").forEach(b => {
+    b.onclick = () => go(b.dataset.page);
+});
+
+document.querySelectorAll("[data-go]").forEach(b => {
+    b.onclick = () => go(b.dataset.go);
+});
+
+document.querySelectorAll("[data-quick-type]").forEach(b => {
+    b.onclick = () => {
+        go("home");
+
+        resetTransactionForm();
+
+        $("txType").value = b.dataset.quickType;
+
+        $("operationCard").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        $("txAmount").focus({ preventScroll: true });
+    };
+});
+
+// ========================================
+// ТЕМА И КОНФИДЕНЦИАЛЬНОСТЬ
+// ========================================
+
+function renderAppearance() {
+    document.body.classList.toggle(
+        "light",
+        state.theme === "light"
+    );
+
+    text("themeBtn", state.theme === "dark" ? "☀" : "☾");
+
+    text("privacyBtn", state.privacy ? "🙈" : "👁");
+
+    $("privacyBtn").setAttribute(
+        "aria-pressed",
+        String(state.privacy)
+    );
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute(
+            "content",
+            state.theme === "dark" ? "#101513" : "#eef4ef"
+        );
+}
+
+function togglePrivacy() {
+    state.privacy = !state.privacy;
+
+    commit(state.privacy
+        ? "Суммы скрыты"
+        : "Суммы показаны");
+}
+
+$("privacyBtn").onclick = togglePrivacy;
+$("togglePrivacy").onclick = togglePrivacy;
+
+$("themeBtn").onclick = () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+
+    commit();
 };
 
-// Сохранение настроек
+// ========================================
+// ФИНАНСОВЫЕ УРОВНИ
+// ========================================
 
-$('settings').onsubmit = e => {
+function getLevel() {
+    const balance = total();
 
+    let index = 0;
+
+    LEVELS.forEach((level, i) => {
+        if (balance >= level.amount) index = i;
+    });
+
+    const current = LEVELS[index];
+    const next = LEVELS[index + 1];
+
+    const percent = next
+        ? (balance - current.amount) /
+            (next.amount - current.amount) * 100
+        : 100;
+
+    return {
+        index,
+        current,
+        next,
+        percent
+    };
+}
+
+function renderLevel() {
+    const level = getLevel();
+
+    text("levelNumber", "Уровень " + (level.index + 1));
+    text("levelName", level.current.name);
+    text("levelEmoji", level.current.icon);
+
+    progress("levelBar", level.percent);
+
+    text("nextLevel", level.next
+        ? "До следующего уровня: " +
+            money(level.next.amount - total())
+        : "Все уровни открыты");
+
+    text("progressLevel", "LVL " + (level.index + 1));
+
+    text("progressLevelText",
+        level.current.icon + " " + level.current.name);
+
+    progress("progressLevelBar", level.percent);
+}
+
+// ========================================
+// ГЛАВНАЯ СТРАНИЦА
+// ========================================
+
+function renderHome() {
+    const balance = total();
+    const growth = balance - state.initial;
+
+    const transactions = monthTransactions(today().slice(0, 7));
+
+    text("balance", money(balance));
+
+    text("initialDisplay",
+        "Старт: " + money(state.initial));
+
+    text("growth", signedMoney(growth));
+
+    $("growth").className = growth >= 0 ? "green" : "red";
+
+    text("monthIncome", money(sumType(transactions, "in")));
+    text("monthExpense", money(sumType(transactions, "out")));
+
+    const percent = balance / state.goal * 100;
+
+    text("goalPercent", Math.round(Math.min(100, percent)) + "%");
+
+    text("goalName", state.goalName);
+    text("goalAmount", money(state.goal));
+
+    progress("goalBar", percent);
+
+    text("goalRemaining",
+        balance >= state.goal
+            ? "🎉 Цель достигнута!"
+            : "Осталось накопить " +
+                money(state.goal - balance));
+
+    renderLevel();
+
+    renderTransactionList(
+        $("recentHistory"),
+        sortedTransactions().slice(0, 4)
+    );
+
+    const day = Math.floor(Date.parse(today()) / 86400000);
+
+    text("quote", QUOTES[day % QUOTES.length]);
+
+    const dateLabel = new Date().toLocaleDateString("ru-RU", {
+        day: "numeric",
+        month: "long"
+    });
+
+    text("headerDate", state.profile
+        ? state.profile + " · " + dateLabel
+        : dateLabel);
+}
+
+// ========================================
+// ОПЕРАЦИИ
+// ========================================
+
+document.querySelectorAll("[data-amount]").forEach(b => {
+    b.onclick = () => {
+        $("txAmount").value = b.dataset.amount;
+    };
+});
+
+function resetTransactionForm() {
+    editId = null;
+
+    $("transactionForm").reset();
+
+    $("txDate").value = today();
+    $("txDate").max = today();
+
+    text("operationTitle", "Новая операция");
+    text("txSubmit", "Записать операцию");
+
+    $("cancelEdit").hidden = true;
+}
+
+$("cancelEdit").onclick = resetTransactionForm;
+
+$("transactionForm").onsubmit = e => {
+    e.preventDefault();
+
+    const amount = Number($("txAmount").value);
+    const date = $("txDate").value;
+
+    if (!integer(amount, 1) ||
+        !validDate(date) || date > today()) {
+
+        return toast("Проверь сумму и дату");
+    }
+
+    const transaction = {
+        id: editId || id(),
+        type: $("txType").value,
+        amount,
+        date,
+        category: $("txCategory").value,
+        note: $("txNote").value.trim()
+    };
+
+    const next = copy(state);
+
+    if (editId) {
+        const index = next.tx.findIndex(t => t.id === editId);
+
+        if (index < 0) {
+            resetTransactionForm();
+            return toast("Операция не найдена");
+        }
+
+        next.tx[index] = transaction;
+    } else {
+        next.tx.push(transaction);
+    }
+
+    if (!validate(next)) {
+        return toast("Проверь баланс и данные операции");
+    }
+
+    const wasEditing = Boolean(editId);
+
+    state = next;
+
+    resetTransactionForm();
+
+    commit(wasEditing
+        ? "Операция обновлена"
+        : "Операция записана");
+};
+
+function editTransaction(transactionId) {
+    const t = state.tx.find(t => t.id === transactionId);
+
+    if (!t) return;
+
+    go("home");
+
+    editId = t.id;
+
+    $("txType").value = t.type;
+    $("txAmount").value = t.amount;
+    $("txDate").value = t.date;
+    $("txNote").value = t.note;
+
+    const options = [...$("txCategory").options];
+
+    $("txCategory").value = options.some(o => o.value === t.category)
+        ? t.category
+        : "Другое";
+
+    text("operationTitle", "Редактирование операции");
+    text("txSubmit", "Сохранить изменения");
+
+    $("cancelEdit").hidden = false;
+
+    $("operationCard").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function deleteTransaction(transactionId) {
+    if (!confirm("Удалить эту операцию?")) return;
+
+    const next = {
+        ...state,
+        tx: state.tx.filter(t => t.id !== transactionId)
+    };
+
+    if (total(next) < 0) {
+        return toast("Баланс не может стать отрицательным");
+    }
+
+    state = next;
+
+    if (editId === transactionId) {
+        resetTransactionForm();
+    }
+
+    commit("Операция удалена");
+}
+
+function renderTransactionList(container, list) {
+    container.replaceChildren();
+
+    if (!list.length) {
+        return empty(container, "Операций пока нет");
+    }
+
+    list.forEach(t => {
+        const income = t.type === "in";
+
+        const row = node("div", "", "transaction");
+
+        const icon = node(
+            "div",
+            income ? "↙" : "↗",
+            "tx-icon " + (income ? "green" : "red")
+        );
+
+        const description = node("div");
+
+        description.append(
+            node("strong",
+                t.note || (income ? "Пополнение" : "Снятие")),
+
+            node("div",
+                t.category + " · " + formatDate(t.date),
+                "muted small")
+        );
+
+        const right = node("div");
+
+        right.style.textAlign = "right";
+
+        right.append(
+            node("strong",
+                (income ? "+" : "−") + money(t.amount),
+                income ? "green" : "red")
+        );
+
+        const tools = node("div", "", "tx-tools");
+
+        tools.append(
+            button("✎", () => editTransaction(t.id)),
+            button("×", () => deleteTransaction(t.id), "danger")
+        );
+
+        right.append(tools);
+
+        row.append(icon, description, right);
+
+        container.append(row);
+    });
+}
+
+// ========================================
+// ИСТОРИЯ
+// ========================================
+
+function renderHistoryList() {
+    const query = $("search").value.trim().toLowerCase();
+    const type = $("filterType").value;
+    const date = $("filterDate").value;
+    const sort = $("sortOrder").value;
+
+    let list = state.tx.filter(t => {
+        const matchesQuery =
+            !query ||
+            (t.note + " " + t.category).toLowerCase().includes(query) ||
+            String(t.amount).includes(query);
+
+        return matchesQuery &&
+            (type === "all" || t.type === type) &&
+            (!date || date === t.date);
+    });
+
+    list = sortedTransactions(list);
+
+    if (sort === "old") {
+        list.reverse();
+    }
+
+    if (sort === "large") {
+        list.sort((a, b) => b.amount - a.amount);
+    }
+
+    text("historyCount", list.length);
+
+    renderTransactionList($("historyList"), list);
+}
+
+["search", "filterType", "sortOrder", "filterDate"]
+    .forEach(elementId => {
+        $(elementId).addEventListener("input", renderHistoryList);
+    });
+
+$("clearFilters").onclick = () => {
+    $("search").value = "";
+    $("filterType").value = "all";
+    $("filterDate").value = "";
+    $("sortOrder").value = "new";
+
+    renderHistoryList();
+};
+
+// ========================================
+// ОТЧЁТЫ
+// ========================================
+
+function renderReport() {
+    const month = $("reportMonth").value || today().slice(0, 7);
+
+    const list = monthTransactions(month);
+
+    const income = sumType(list, "in");
+    const expense = sumType(list, "out");
+
+    const incomeList = list.filter(t => t.type === "in");
+
+    text("reportIncome", money(income));
+    text("reportExpense", money(expense));
+
+    text("reportNet", signedMoney(income - expense));
+    $("reportNet").className = income >= expense ? "green" : "red";
+
+    text("reportCount", list.length);
+
+    text("averageIncome", money(incomeList.length
+        ? Math.round(income / incomeList.length)
+        : 0));
+
+    text("largestIncome", money(
+        incomeList.reduce((max, t) => Math.max(max, t.amount), 0)
+    ));
+
+    renderCategories(list);
+}
+
+$("reportMonth").onchange = renderReport;
+
+function renderCategories(list) {
+    const container = $("categoryReport");
+
+    container.replaceChildren();
+
+    const categories = new Map();
+
+    list.filter(t => t.type === "out").forEach(t => {
+        categories.set(
+            t.category,
+            (categories.get(t.category) || 0) + t.amount
+        );
+    });
+
+    const all = sumType(list, "out");
+
+    if (!all) {
+        return empty(container, "Нет снятий за выбранный период");
+    }
+
+    [...categories.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([name, amount]) => {
+
+            const row = node("div", "", "row");
+
+            row.append(
+                node("span", name),
+                node("strong", money(amount))
+            );
+
+            const track = node("div", "", "progress");
+            const fill = node("div", "", "progress-fill");
+
+            fill.style.width = amount / all * 100 + "%";
+            fill.style.background = "var(--red)";
+
+            track.append(fill);
+
+            container.append(row, track);
+        });
+}
+
+function renderChart() {
+    const chart = $("monthlyChart");
+
+    chart.replaceChildren();
+
+    const now = new Date();
+
+    const months = [];
+
+    for (let offset = 5; offset >= 0; offset--) {
+        const date = new Date(
+            now.getFullYear(),
+            now.getMonth() - offset,
+            1
+        );
+
+        const key = localDate(date).slice(0, 7);
+
+        const list = monthTransactions(key);
+
+        months.push({
+            date,
+            key,
+            income: sumType(list, "in"),
+            expense: sumType(list, "out")
+        });
+    }
+
+    const max = Math.max(
+        1,
+        ...months.flatMap(m => [m.income, m.expense])
+    );
+
+    months.forEach(m => {
+        const column = node("div", "", "chart-column");
+
+        const bars = node("div", "", "bars");
+
+        const income = node("div", "", "bar");
+        const expense = node("div", "", "bar out");
+
+        income.style.height = m.income / max * 100 + "%";
+
+        expense.style.height = m.expense / max * 100 + "%";
+
+        income.title = "Пополнено: " + money(m.income);
+        expense.title = "Снято: " + money(m.expense);
+
+        bars.append(income, expense);
+
+        const label = node(
+            "span",
+            m.date.toLocaleDateString("ru-RU", {
+                month: "short"
+            }),
+            "muted"
+        );
+
+        column.append(bars, label);
+
+        column.onclick = () => {
+            $("reportMonth").value = m.key;
+            renderReport();
+        };
+
+        chart.append(column);
+    });
+}
+
+// ========================================
+// КАЛЕНДАРЬ
+// ========================================
+
+let calendarDate = new Date();
+
+calendarDate.setDate(1);
+
+function renderCalendar() {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    text("calendarTitle",
+        calendarDate.toLocaleDateString("ru-RU", {
+            month: "long",
+            year: "numeric"
+        }));
+
+    const container = $("calendar");
+
+    container.replaceChildren();
+
+    ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
+        .forEach(day => {
+            container.append(
+                node("div", day, "calendar-label")
+            );
+        });
+
+    const first = new Date(year, month, 1);
+
+    const offset = (first.getDay() + 6) % 7;
+
+    for (let i = 0; i < offset; i++) {
+        container.append(node("div"));
+    }
+
+    const numberOfDays = new Date(
+        year, month + 1, 0
+    ).getDate();
+
+    for (let day = 1; day <= numberOfDays; day++) {
+
+        const date = localDate(new Date(year, month, day));
+
+        const transactions = state.tx.filter(t => t.date === date);
+
+        const hasIncome = transactions.some(t => t.type === "in");
+        const hasExpense = transactions.some(t => t.type === "out");
+
+        const cell = button(day, () => {
+            $("filterDate").value = date;
+            $("search").value = "";
+            $("filterType").value = "all";
+
+            renderHistoryList();
+
+            $("historyCard").scrollIntoView({
+                behavior: "smooth"
+            });
+        }, "calendar-day");
+
+        if (hasIncome) cell.classList.add("has-income");
+        if (date === today()) cell.classList.add("today");
+
+        const dots = node("div", "", "calendar-dots");
+
+        if (hasIncome) {
+            const dot = node("i");
+
+            dot.style.background = "var(--green2)";
+
+            dots.append(dot);
+        }
+
+        if (hasExpense) {
+            const dot = node("i");
+
+            dot.style.background = "var(--red)";
+
+            dots.append(dot);
+        }
+
+        cell.append(dots);
+
+        container.append(cell);
+    }
+}
+
+$("calendarPrev").onclick = () => {
+    calendarDate.setMonth(calendarDate.getMonth() - 1);
+    renderCalendar();
+};
+
+$("calendarNext").onclick = () => {
+    calendarDate.setMonth(calendarDate.getMonth() + 1);
+    renderCalendar();
+};
+
+function renderHistoryPage() {
+    renderReport();
+    renderChart();
+    renderCalendar();
+    renderHistoryList();
+}
+
+// ========================================
+// КАПСУЛА БУДУЩЕГО
+// ========================================
+
+function updateCountdown() {
+    const c = state.capsule;
+
+    if (!c.date) {
+        ["cdDays", "cdHours", "cdMinutes", "cdSeconds"]
+            .forEach(key => text(key, "—"));
+
+        progress("capsuleTimeBar", 0);
+
+        text("capsuleTimePercent", "Установи дату открытия");
+
+        return;
+    }
+
+    const deadline = new Date(c.date + "T00:00:00").getTime();
+
+    const remaining = Math.max(0, deadline - Date.now());
+
+    const seconds = Math.floor(remaining / 1000);
+
+    text("cdDays", Math.floor(seconds / 86400));
+
+    text("cdHours",
+        String(Math.floor(seconds / 3600) % 24).padStart(2, "0"));
+
+    text("cdMinutes",
+        String(Math.floor(seconds / 60) % 60).padStart(2, "0"));
+
+    text("cdSeconds",
+        String(seconds % 60).padStart(2, "0"));
+
+    const duration = Math.max(
+        1,
+        deadline - new Date(c.created + "T00:00:00").getTime()
+    );
+
+    const percent = c.opened
+        ? 100
+        : clamp(100 - remaining / duration * 100, 0, 100);
+
+    progress("capsuleTimeBar", percent);
+
+    text("capsuleTimePercent",
+        "Пройдено " + percent.toFixed(1) + "% времени");
+
+    if (remaining === 0 && !c.opened) {
+        text("capsuleIcon", "🎁");
+        text("capsuleSecret", "ОТКРЫВАЙ!");
+        text("capsuleMessage", "Наступил день открытия капсулы!");
+    }
+}
+
+function renderCapsule() {
+    const c = state.capsule;
+
+    const ready = c.date && c.date <= today();
+
+    text("capsuleCount", c.count);
+
+    text("capsuleAge", Math.max(
+        0, daysBetween(c.created, today())
+    ));
+
+    text("capsuleDateLabel",
+        c.date
+            ? "Открытие: " + formatDate(c.date)
+            : "Дата не установлена");
+
+    text("capsuleSecret",
+        c.opened ? "ОТКРЫТА" :
+        ready ? "ОТКРЫВАЙ!" : "? ? ? ?");
+
+    text("capsuleIcon",
+        c.opened ? "🔓" : ready ? "🎁" : "🔒");
+
+    text("capsuleMessage",
+        c.opened
+            ? "Капсула завершена"
+            : ready
+                ? "Пришло время узнать результат!"
+                : "Секретная сумма остаётся неизвестной");
+
+    $("capsuleAdd").disabled = c.opened || !c.date;
+    $("capsuleUndo").disabled = c.count === 0 || c.opened;
+    $("openCapsule").disabled = c.opened;
+
+    $("capsuleDate").value = c.date;
+
+    if (!letterEditing) {
+        $("capsuleLetter").value = c.letter;
+    }
+
+    $("letterEditor").hidden =
+        Boolean(c.letter) && !letterEditing;
+
+    $("letterClosed").hidden =
+        !c.letter || letterEditing;
+
+    updateCountdown();
+}
+
+$("capsuleForm").onsubmit = e => {
+    e.preventDefault();
+
+    const date = $("capsuleDate").value;
+
+    if (!validDate(date)) {
+        return toast("Укажи правильную дату");
+    }
+
+    state.capsule.date = date;
+
+    commit("Дата открытия сохранена");
+};
+
+$("capsuleAdd").onclick = () => {
+    if (state.capsule.opened || !state.capsule.date) return;
+
+    if (state.capsule.count >= Number.MAX_SAFE_INTEGER) return;
+
+    state.capsule.count++;
+
+    commit("Пополнение отмечено. Сумма остаётся тайной!");
+};
+
+$("capsuleUndo").onclick = () => {
+    if (state.capsule.opened || state.capsule.count < 1) return;
+
+    state.capsule.count--;
+
+    commit("Отметка отменена");
+};
+
+$("saveLetter").onclick = () => {
+    state.capsule.letter = $("capsuleLetter").value.trim();
+
+    letterEditing = false;
+
+    commit("Письмо сохранено");
+};
+
+$("editLetter").onclick = () => {
+    letterEditing = true;
+
+    $("capsuleLetter").value = state.capsule.letter;
+
+    renderCapsule();
+
+    $("capsuleLetter").focus();
+};
+
+$("openCapsule").onclick = () => {
+    const message = state.capsule.date > today()
+        ? "Дата открытия ещё не наступила. Отметить капсулу открытой раньше?"
+        : "Ты открыл настоящую капсулу? Завершить её в приложении?";
+
+    if (!confirm(message)) return;
+
+    state.capsule.opened = true;
+
+    commit("Капсула завершена!");
+};
+
+$("resetCapsule").onclick = () => {
+    if (!confirm(
+        "Создать новую капсулу? Старые отметки и письмо будут удалены."
+    )) return;
+
+    state.capsule = freshCapsule();
+
+    letterEditing = false;
+
+    commit("Новая капсула создана");
+};
+
+setInterval(() => {
+    if (currentPage === "capsule") {
+        updateCountdown();
+    }
+}, 1000);
+
+// ========================================
+// ДОСТИЖЕНИЯ
+// ========================================
+
+function getAchievements() {
+    const b = total();
+
+    const deposits = state.tx.filter(t => t.type === "in");
+
+    const months = new Set(
+        deposits.map(t => t.date.slice(0, 7))
+    );
+
+    return [
+        { icon: "🌱", name: "Начало", desc: "Начать копить",
+            done: b > 0 },
+
+        { icon: "⭐", name: "Первое пополнение", desc: "1 операция",
+            done: deposits.length >= 1 },
+
+        { icon: "🥉", name: "Первый рубеж", desc: money(10000),
+            done: b >= 10000 },
+
+        { icon: "🥈", name: "Финансист", desc: money(40000),
+            done: b >= 40000 },
+
+        { icon: "🥇", name: "Стратег", desc: money(50000),
+            done: b >= 50000 },
+
+        { icon: "🏆", name: "Первая сотня", desc: money(100000),
+            done: b >= 100000 },
+
+        { icon: "💎", name: "Четверть миллиона", desc: money(250000),
+            done: b >= 250000 },
+
+        { icon: "👑", name: "Полмиллиона", desc: money(500000),
+            done: b >= 500000 },
+
+        { icon: "🚀", name: "Миллион", desc: money(1000000),
+            done: b >= 1000000 },
+
+        { icon: "🎯", name: "В яблочко", desc: "Главная цель",
+            done: b >= state.goal },
+
+        { icon: "📅", name: "Опыт", desc: "3 месяца с пополнениями",
+            done: months.size >= 3 },
+
+        { icon: "🔒", name: "Секрет", desc: "Создать капсулу",
+            done: Boolean(state.capsule.date) },
+
+        { icon: "🎁", name: "Из будущего", desc: "Открыть капсулу",
+            done: state.capsule.opened },
+
+        { icon: "✉️", name: "Послание", desc: "Написать письмо",
+            done: Boolean(state.capsule.letter) },
+
+        { icon: "🎲", name: "Бинго!", desc: "25 отмеченных клеток",
+            done: state.bingo.every(Boolean) },
+
+        { icon: "📖", name: "Автор", desc: "Запись в дневнике",
+            done: state.diary.length > 0 },
+
+        { icon: "📸", name: "История роста", desc: "3 снимка капитала",
+            done: state.snapshots.length >= 3 },
+
+        { icon: "🛡️", name: "Резервная копия", desc: "Выгрузить данные",
+            done: Boolean(state.lastBackup) }
+    ];
+}
+
+function renderAchievements() {
+    const list = getAchievements();
+
+    const container = $("achievements");
+
+    container.replaceChildren();
+
+    text("achievementCount",
+        list.filter(a => a.done).length + "/" + list.length);
+
+    list.forEach(a => {
+        const card = node(
+            "div", "",
+            "achievement " + (a.done ? "unlocked" : "locked")
+        );
+
+        card.append(
+            node("div", a.icon, "achievement-icon"),
+            node("strong", a.name),
+            node("div", a.desc, "muted small"),
+            node("div",
+                a.done ? "Получено" : "Не открыто",
+                a.done ? "green small" : "muted small")
+        );
+
+        container.append(card);
+    });
+}
+
+function renderLevelList() {
+    const container = $("levelList");
+
+    container.replaceChildren();
+
+    const b = total();
+
+    LEVELS.forEach((level, i) => {
+
+        const reached = b >= level.amount;
+
+        const row = node("div", "", "level-row");
+
+        const icon = node(
+            "div",
+            reached ? level.icon : "🔒",
+            "level-icon"
+        );
+
+        const info = node("div", "", "level-info");
+
+        info.append(
+            node("strong", level.name),
+            node("div", "Уровень " + (i + 1), "muted")
+        );
+
+        const amount = node(
+            "strong",
+            money(level.amount),
+            reached ? "green" : "muted"
+        );
+
+        row.append(icon, info, amount);
+
+        container.append(row);
+    });
+}
+
+// ========================================
+// ДОПОЛНИТЕЛЬНЫЕ ЦЕЛИ
+// ========================================
+
+$("goalForm").onsubmit = e => {
+    e.preventDefault();
+
+    const name = $("newGoalName").value.trim();
+    const amount = Number($("newGoalAmount").value);
+
+    if (!name || !integer(amount, 1)) return;
+
+    state.goals.push({
+        id: id(),
+        name,
+        amount
+    });
+
+    $("goalForm").reset();
+
+    commit("Новая цель добавлена");
+};
+
+function renderGoals() {
+    const container = $("customGoals");
+
+    container.replaceChildren();
+
+    if (!state.goals.length) {
+        return empty(container, "Дополнительных целей пока нет");
+    }
+
+    state.goals.forEach(g => {
+
+        const percent = clamp(total() / g.amount * 100, 0, 100);
+
+        const card = node("div", "", "note-card");
+
+        const row = node("div", "", "row");
+
+        row.append(
+            node("strong", g.name),
+            node("span", money(g.amount), "green")
+        );
+
+        const bar = node("div", "", "progress");
+        const fill = node("div", "", "progress-fill");
+
+        fill.style.width = percent + "%";
+
+        bar.append(fill);
+
+        card.append(
+            row,
+            bar,
+            node("p",
+                percent >= 100
+                    ? "🎉 Цель достигнута"
+                    : "Осталось " + money(g.amount - total()),
+                "muted"),
+
+            button("Сделать главной", () => {
+                state.goal = g.amount;
+                state.goalName = g.name;
+
+                commit("Главная цель изменена");
+            }, "full"),
+
+            button("Удалить цель", () => {
+                if (!confirm("Удалить цель?")) return;
+
+                state.goals = state.goals.filter(x => x.id !== g.id);
+
+                commit("Цель удалена");
+            }, "full danger space")
+        );
+
+        container.append(card);
+    });
+}
+
+// ========================================
+// ДЕНЕЖНОЕ БИНГО
+// ========================================
+
+function renderBingo() {
+    const container = $("bingo");
+
+    container.replaceChildren();
+
+    const count = state.bingo.filter(Boolean).length;
+
+    const amount = BINGO_AMOUNTS.reduce((sum, value, i) => {
+        return sum + (state.bingo[i] ? value : 0);
+    }, 0);
+
+    BINGO_AMOUNTS.forEach((value, i) => {
+
+        const b = button(
+            state.bingo[i] ? "✓" : (state.privacy ? "•••" : value),
+            () => {
+                state.bingo[i] = !state.bingo[i];
+
+                commit(
+                    state.bingo.every(Boolean)
+                        ? "🎉 Бинго завершено!"
+                        : ""
+                );
+            },
+            "bingo-cell" + (state.bingo[i] ? " done" : "")
+        );
+
+        b.setAttribute("aria-pressed", String(state.bingo[i]));
+
+        container.append(b);
+    });
+
+    text("bingoCount", count + "/25");
+
+    text("bingoTotal", money(amount));
+
+    text("bingoMessage",
+        count === 25
+            ? "🎉 Все клетки отмечены!"
+            : "Осталось клеток: " + (25 - count));
+
+    progress("bingoBar", count / 25 * 100);
+}
+
+$("resetBingo").onclick = () => {
+    if (!confirm("Сбросить отметки бинго?")) return;
+
+    state.bingo = Array(25).fill(false);
+
+    commit("Новое бинго готово");
+};
+
+function renderProgress() {
+    renderLevel();
+    renderLevelList();
+    renderAchievements();
+    renderGoals();
+    renderBingo();
+}
+
+// ========================================
+// КАЛЬКУЛЯТОР РАСПРЕДЕЛЕНИЯ
+// ========================================
+
+function renderSplit(changed = "") {
+
+    const income = numeric($("splitIncome").value);
+
+    let main = Number($("splitMain").value);
+    let capsule = Number($("splitCapsule").value);
+
+    if (main + capsule > 100) {
+        if (changed === "splitCapsule") {
+            main = 100 - capsule;
+            $("splitMain").value = main;
+        } else {
+            capsule = 100 - main;
+            $("splitCapsule").value = capsule;
+        }
+    }
+
+    const mainMoney = Math.floor(income * main / 100);
+
+    const capsuleMoney = Math.floor(income * capsule / 100);
+
+    const free = income - mainMoney - capsuleMoney;
+
+    text("splitMainPct", main + "%");
+    text("splitCapsulePct", capsule + "%");
+
+    text("splitMainMoney", money(mainMoney));
+    text("splitCapsuleMoney", money(capsuleMoney));
+    text("splitFreeMoney", money(free));
+
+    $("splitBarMain").style.width = main + "%";
+    $("splitBarCapsule").style.width = capsule + "%";
+    $("splitBarFree").style.width = 100 - main - capsule + "%";
+}
+
+["splitIncome", "splitMain", "splitCapsule"].forEach(key => {
+    $(key).oninput = () => renderSplit(key);
+});
+
+// ========================================
+// ПРОГНОЗ
+// ========================================
+
+function renderForecast() {
+
+    const monthly = numeric($("forecastMonthly").value);
+    const months = Number($("forecastMonths").value);
+
+    text("forecastPeriod", months + " мес.");
+
+    text("forecastResult", money(total() + monthly * months));
+
+    text("forecastAdded",
+        "Дополнительные накопления: " + money(monthly * months));
+}
+
+$("forecastMonthly").oninput = renderForecast;
+$("forecastMonths").oninput = renderForecast;
+
+function renderTarget() {
+
+    const target = numeric($("targetAmount").value);
+    const monthly = numeric($("targetMonthly").value);
+
+    const remaining = Math.max(0, target - total());
+
+    if (!remaining) {
+        return text("targetResult", "🎉 Эта цель уже достигнута!");
+    }
+
+    if (!monthly) {
+        return text("targetResult",
+            "Укажи планируемое ежемесячное пополнение.");
+    }
+
+    const months = Math.ceil(remaining / monthly);
+
+    let result =
+        "Осталось " + money(remaining) +
+        ". Примерный срок — " + months + " мес.";
+
+    if (months <= 1200) {
+
+        const now = new Date();
+
+        const date = new Date(
+            now.getFullYear(),
+            now.getMonth() + months,
+            1
+        );
+
+        result += " Ориентировочно: " +
+            date.toLocaleDateString("ru-RU", {
+                month: "long",
+                year: "numeric"
+            }) + ".";
+    }
+
+    text("targetResult", result);
+}
+
+$("targetAmount").oninput = renderTarget;
+$("targetMonthly").oninput = renderTarget;
+
+// ========================================
+// СНИМКИ КАПИТАЛА
+// ========================================
+
+$("snapshotAdd").onclick = () => {
+
+    const existing = state.snapshots.find(s => s.date === today());
+
+    if (existing) {
+        if (!confirm("Обновить сегодняшний снимок?")) return;
+
+        existing.balance = total();
+    } else {
+        state.snapshots.push({
+            id: id(),
+            date: today(),
+            balance: total()
+        });
+    }
+
+    commit("Снимок капитала сохранён");
+};
+
+function renderSnapshots() {
+
+    const container = $("snapshotList");
+
+    container.replaceChildren();
+
+    if (!state.snapshots.length) {
+        return empty(container, "Снимков пока нет");
+    }
+
+    const snapshots = [...state.snapshots].sort(
+        (a, b) => a.date.localeCompare(b.date)
+    );
+
+    snapshots.forEach((s, i) => {
+
+        const card = node("div", "", "note-card");
+
+        const row = node("div", "", "row");
+
+        row.append(
+            node("span", formatDate(s.date), "muted"),
+            node("strong", money(s.balance), "green")
+        );
+
+        card.append(row);
+
+        if (i > 0) {
+            const difference = s.balance - snapshots[i - 1].balance;
+
+            card.append(
+                node("div",
+                    "Изменение: " + signedMoney(difference),
+                    "muted")
+            );
+        }
+
+        card.append(
+            button("Удалить", () => {
+                if (!confirm("Удалить снимок?")) return;
+
+                state.snapshots = state.snapshots.filter(
+                    x => x.id !== s.id
+                );
+
+                commit("Снимок удалён");
+            }, "danger space")
+        );
+
+        container.prepend(card);
+    });
+}
+
+// ========================================
+// ДНЕВНИК
+// ========================================
+
+$("diaryForm").onsubmit = e => {
+    e.preventDefault();
+
+    const body = $("diaryText").value.trim();
+
+    if (!body) return;
+
+    state.diary.push({
+        id: id(),
+        title: $("diaryTitle").value.trim() || "Моя запись",
+        text: body,
+        date: today()
+    });
+
+    $("diaryForm").reset();
+
+    commit("Запись сохранена");
+};
+
+function renderDiary() {
+    const container = $("diaryList");
+
+    container.replaceChildren();
+
+    if (!state.diary.length) {
+        return empty(container, "Дневник пока пуст");
+    }
+
+    [...state.diary].reverse().forEach(d => {
+
+        const card = node("div", "", "note-card");
+
+        const body = node("div", d.text, "note-body");
+
+        card.append(
+            node("strong", d.title),
+            node("div", formatDate(d.date), "muted"),
+            body,
+
+            button("Редактировать", () => {
+                const edited = prompt("Измени запись:", d.text);
+
+                if (edited === null || !edited.trim()) return;
+
+                d.text = edited.trim().slice(0, 5000);
+
+                commit("Запись обновлена");
+            }),
+
+            button("Удалить", () => {
+                if (!confirm("Удалить запись?")) return;
+
+                state.diary = state.diary.filter(x => x.id !== d.id);
+
+                commit("Запись удалена");
+            }, "danger")
+        );
+
+        container.append(card);
+    });
+}
+
+// ========================================
+// СПИСОК ЖЕЛАНИЙ
+// ========================================
+
+$("wishForm").onsubmit = e => {
+    e.preventDefault();
+
+    const name = $("wishName").value.trim();
+    const price = Number($("wishPrice").value);
+
+    if (!name || !integer(price)) return;
+
+    state.wishes.push({
+        id: id(),
+        name,
+        price,
+        date: today(),
+        done: false
+    });
+
+    $("wishForm").reset();
+
+    commit("Желание добавлено");
+};
+
+function renderWishes() {
+
+    const container = $("wishList");
+
+    container.replaceChildren();
+
+    if (!state.wishes.length) {
+        return empty(container, "Список пока пуст");
+    }
+
+    [...state.wishes].reverse().forEach(w => {
+
+        const card = node("div", "", "note-card");
+
+        const row = node("div", "", "row");
+
+        row.append(
+            node("strong", (w.done ? "✓ " : "") + w.name),
+            node("strong", money(w.price))
+        );
+
+        const age = Math.max(0, daysBetween(w.date, today()));
+
+        card.append(
+            row,
+            node("p",
+                "Добавлено: " + formatDate(w.date) +
+                " · " + age + " дн. назад",
+                "muted"),
+
+            button(w.done ? "Вернуть в список" : "Отметить выполненным",
+                () => {
+                    w.done = !w.done;
+
+                    commit("Список обновлён");
+                }, "full"),
+
+            button("Удалить", () => {
+                state.wishes = state.wishes.filter(x => x.id !== w.id);
+
+                commit("Желание удалено");
+            }, "full danger space")
+        );
+
+        container.append(card);
+    });
+}
+
+function renderTools() {
+    renderSplit();
+    renderForecast();
+    renderTarget();
+    renderSnapshots();
+    renderDiary();
+    renderWishes();
+}
+
+// ========================================
+// НАСТРОЙКИ
+// ========================================
+
+function renderSettings() {
+    $("profileName").value = state.profile;
+    $("initialInput").value = state.initial;
+    $("mainGoalName").value = state.goalName;
+    $("mainGoalAmount").value = state.goal;
+    $("currency").value = state.currency;
+    $("theme").value = state.theme;
+
+    text("lastBackup",
+        state.lastBackup
+            ? "Последняя выгрузка: " + formatDate(state.lastBackup)
+            : "Резервные копии ещё не выгружались");
+}
+
+$("settingsForm").onsubmit = e => {
     e.preventDefault();
 
     const next = {
         ...state,
-        initial: Number($('initial').value),
-        goal: Number($('goalValue').value),
-        goalName: $('goalInput').value.trim(),
-        currency: $('currency').value
+
+        profile: $("profileName").value.trim(),
+        initial: Number($("initialInput").value),
+        goalName: $("mainGoalName").value.trim(),
+        goal: Number($("mainGoalAmount").value),
+        currency: $("currency").value,
+        theme: $("theme").value
     };
 
-    if (!valid(next)) {
-        return alert('Проверь настройки.');
+    if (!validate(next)) {
+        return toast("Проверь настройки и начальный баланс");
     }
 
     state = next;
-    save();
-    render();
 
-    message('settingsStatus', 'Настройки сохранены.');
+    commit("Настройки сохранены");
 };
 
-// КАПСУЛА БУДУЩЕГО
+// ========================================
+// РЕЗЕРВНОЕ КОПИРОВАНИЕ
+// ========================================
 
-function renderCapsule() {
+function downloadFile(content, filename, mime) {
 
-    const c = state.capsule;
+    const blob = new Blob([content], { type: mime });
 
-    const days = c.date
-        ? Math.max(0, Math.round(
-            (Date.parse(c.date) - Date.parse(today())) / 86400000
-        ))
-        : null;
+    const url = URL.createObjectURL(blob);
 
-    const ready = days === 0;
+    const link = document.createElement("a");
 
-    $('days').textContent = days === null
-        ? '—'
-        : days + ' дн.';
+    link.href = url;
+    link.download = filename;
 
-    $('count').textContent = c.count;
+    document.body.append(link);
 
-    $('secret').textContent = ready
-        ? '🎁 Открывай!'
-        : '? ? ? ?';
+    link.click();
+    link.remove();
 
-    $('capsuleMessage').textContent = !c.date
-        ? 'Выбери дату открытия'
-        : ready
-            ? 'Пришло время пересчитать деньги!'
-            : 'Дата открытия: ' +
-                c.date.split('-').reverse().join('.');
-
-    $('capsuleAdd').disabled = days === null || ready;
-    $('capsuleUndo').disabled = c.count === 0;
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
 }
 
-// Установка даты открытия
+$("exportBackup").onclick = () => {
 
-$('capsuleForm').onsubmit = e => {
-
-    e.preventDefault();
-
-    const date = $('capsuleDate').value;
-
-    if (!goodDate(date)) return;
-
-    state.capsule.date = date;
+    state.lastBackup = today();
 
     save();
-    renderCapsule();
 
-    message('capsuleStatus', 'Дата сохранена.');
-};
-
-// Пополнение капсулы
-
-$('capsuleAdd').onclick = () => {
-
-    if ($('capsuleAdd').disabled) return;
-
-    state.capsule.count++;
-
-    save();
-    renderCapsule();
-
-    message(
-        'capsuleStatus',
-        'Пополнение отмечено. Сумма остаётся тайной!'
-    );
-};
-
-// Отмена ошибочного пополнения
-
-$('capsuleUndo').onclick = () => {
-
-    if (state.capsule.count < 1) return;
-
-    state.capsule.count--;
-
-    save();
-    renderCapsule();
-
-    message('capsuleStatus', 'Отметка отменена.');
-};
-
-// Резервная копия обоих разделов
-
-$('export').onclick = () => {
-
-    const url = URL.createObjectURL(
-        new Blob(
-            [JSON.stringify(state, null, 2)],
-            {type: 'application/json'}
-        )
+    downloadFile(
+        JSON.stringify(state, null, 2),
+        "kopilka-backup-" + today() + ".json",
+        "application/json"
     );
 
-    const a = document.createElement('a');
+    renderAll();
 
-    a.href = url;
-    a.download = 'kopilka-backup-' + today() + '.json';
-    a.click();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("Резервная копия подготовлена");
 };
 
-// Восстановление данных
+$("importBackup").onclick = () => {
+    $("backupFile").click();
+};
 
-$('importBtn').onclick = () => $('import').click();
+$("backupFile").onchange = async e => {
 
-$('import').onchange = async e => {
+    const file = e.target.files[0];
+
+    if (!file) return;
 
     try {
-
-        const file = e.target.files[0];
-
-        if (!file) return;
-        if (file.size > 20e6) throw Error();
-
-        const next = normalize(
-            JSON.parse(await file.text()),
-            state.capsule
-        );
-
-        if (!valid(next)) throw Error();
-
-        if (!confirm('Восстановить записи из копии?')) {
-            return;
+        if (file.size > 20000000) {
+            throw new Error("Слишком большой файл");
         }
 
-        state = next;
+        const data = normalize(
+            JSON.parse(await file.text())
+        );
 
-        save();
-        render();
+        if (!validate(data)) {
+            throw new Error("Неверные данные");
+        }
 
-        message('settingsStatus', 'Копия восстановлена.');
+        if (!confirm(
+            "Заменить текущие данные резервной копией?"
+        )) return;
 
-    } catch (err) {
+        state = data;
+        state.onboarding = true;
 
-        alert('Не удалось загрузить копию.');
+        resetTransactionForm();
 
+        letterEditing = false;
+
+        commit("Данные восстановлены");
+
+    } catch (error) {
+        toast("Не удалось восстановить резервную копию");
     } finally {
-
-        e.target.value = '';
-
+        e.target.value = "";
     }
 };
 
-// Запуск приложения
+// ========================================
+// ЭКСПОРТ CSV
+// ========================================
 
-render();
+function csvCell(value) {
+    let str = String(value);
 
-if (storageError) {
-    message(
-        'settingsStatus',
-        'Не удалось прочитать сохранённые данные.'
-    );
+    // Защита от выполнения формул в таблицах.
+    if (/^[\s]*[=+\-@]/.test(str)) {
+        str = "'" + str;
+    }
+
+    return '"' + str.replace(/"/g, '""') + '"';
 }
 
-setInterval(renderCapsule, 60000);
+$("exportCSV").onclick = () => {
+
+    const rows = [
+        ["Дата", "Операция", "Сумма", "Валюта", "Категория", "Комментарий"]
+    ];
+
+    sortedTransactions().forEach(t => {
+
+        rows.push([
+            t.date,
+            t.type === "in" ? "Пополнение" : "Снятие",
+            t.amount,
+            state.currency,
+            t.category,
+            t.note
+        ]);
+    });
+
+    const csv = rows.map(row =>
+        row.map(csvCell).join(";")
+    ).join("\r\n");
+
+    downloadFile(
+        "\uFEFF" + csv,
+        "kopilka-history-" + today() + ".csv",
+        "text/csv;charset=utf-8"
+    );
+
+    toast("История подготовлена");
+};
+
+// ========================================
+// СБРОС ДАННЫХ
+// ========================================
+
+$("resetAll").onclick = () => {
+
+    if (!confirm(
+        "Удалить все накопления, операции, цели, капсулу и дневник?"
+    )) return;
+
+    if (prompt("Для подтверждения напиши УДАЛИТЬ") !== "УДАЛИТЬ") {
+        return;
+    }
+
+    try {
+        [KEY, ...LEGACY_KEYS, "future-capsule-v1"]
+            .forEach(key => localStorage.removeItem(key));
+
+    } catch (error) {
+        return toast("Не удалось очистить хранилище браузера");
+    }
+
+    state = fresh();
+
+    letterEditing = false;
+
+    resetTransactionForm();
+
+    save();
+
+    renderAll();
+
+    go("home");
+
+    showWelcome();
+};
+
+// ========================================
+// ПЕРВЫЙ ЗАПУСК
+// ========================================
+
+function showWelcome() {
+
+    if (typeof $("welcomeDialog").showModal === "function") {
+        $("welcomeDialog").showModal();
+    } else {
+        go("settings");
+    }
+}
+
+$("welcomeForm").onsubmit = e => {
+    e.preventDefault();
+
+    const balance = Number($("welcomeBalance").value);
+    const goal = Number($("welcomeGoal").value);
+    const date = $("welcomeDate").value;
+
+    if (!integer(balance) ||
+        !integer(goal, 1) ||
+        (date && !validDate(date))) {
+
+        return toast("Проверь введённые данные");
+    }
+
+    state.profile = $("welcomeName").value.trim();
+    state.initial = balance;
+    state.goal = goal;
+    state.goalName = "Первая цель";
+    state.capsule.date = date;
+    state.onboarding = true;
+
+    $("welcomeDialog").close();
+
+    commit("Копилка готова!");
+};
+
+$("skipWelcome").onclick = () => {
+    state.onboarding = true;
+
+    $("welcomeDialog").close();
+
+    commit();
+};
+
+$("welcomeDialog").addEventListener("cancel", () => {
+    state.onboarding = true;
+    save();
+});
+
+// ========================================
+// ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
+// ========================================
+
+function renderAll() {
+    renderAppearance();
+    showStorageWarning();
+
+    renderHome();
+
+    if (currentPage === "history") renderHistoryPage();
+    if (currentPage === "capsule") renderCapsule();
+    if (currentPage === "progress") renderProgress();
+    if (currentPage === "tools") renderTools();
+    if (currentPage === "settings") renderSettings();
+}
+
+// Предупреждение при открытии сайта в нескольких вкладках.
+
+window.addEventListener("storage", event => {
+    if (event.key === KEY) {
+
+        storageProblem =
+            "Данные изменились в другой вкладке. " +
+            "Перед новыми операциями обнови эту страницу.";
+
+        showStorageWarning();
+    }
+});
+
+// ========================================
+// ЗАПУСК
+// ========================================
+
+// Личные суммы и даты вводятся в приложении,
+// а не публикуются в исходном коде GitHub.
+//
+// Приложение рассчитано на мобильный и настольный браузер.
+// Интернет-синхронизация, шифрование и полноценный
+// офлайн-режим PWA не реализованы.
+// Работу на конкретном устройстве необходимо проверить.
+
+$("reportMonth").value = today().slice(0, 7);
+
+$("filterDate").max = today();
+
+resetTransactionForm();
+
+renderAll();
+
+if (!state.onboarding && !storageProblem) {
+    showWelcome();
+}
 
 </script>
+
 </body>
 </html>
